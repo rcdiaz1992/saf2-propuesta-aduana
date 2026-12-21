@@ -39,6 +39,11 @@
     .phones figure { text-align:center; }
     .phones img { height:360px; border:4px solid var(--navy); border-radius:16px; background:#fff; }
     .phones figcaption { margin-top:6px; color:var(--navy); font-weight:700; font-size:13px; }
+    .desks { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .desks figure { text-align:center; }
+    .desks img { width:100%; height:228px; object-fit:cover; object-position:top; border:2px solid var(--navy); border-radius:8px; background:#fff; }
+    .desks figcaption { margin-top:4px; color:var(--navy); font-weight:700; font-size:12px; }
+    .desks.two img { height:430px; }
     .cover { padding:46px 60px; height:100%; position:relative; }
     .cover:before { content:""; position:absolute; left:0; top:0; bottom:0; width:12px; background:var(--gold); }
     .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
@@ -67,7 +72,7 @@
           <div style="color:var(--gold);font-weight:700;letter-spacing:.12em;">ADUANA NACIONAL</div>
           <p style="color:var(--soft);margin-top:48px;font-weight:700;">SISTEMA DE ACTIVOS FIJOS · SAF 4.7</p>
           <h1 style="font-size:44px;color:#fff;margin:12px 0 16px;line-height:1.1;">Del sistema actual<br>a una base preparada para el celular</h1>
-          <p style="color:#d5dee7;font-size:20px;max-width:860px;">Se conserva Oracle y el ciclo patrimonial. Se ordena el modelo de datos para inventario, asignación y trazabilidad a nivel nacional.</p>
+          <p style="color:#d5dee7;font-size:20px;max-width:860px;">Se conserva Oracle y el ciclo patrimonial. Angular, NestJS y Carbone modernizan las pantallas, el API y los reportes de activos.</p>
           <p style="position:absolute;bottom:34px;color:#5c6b7a;">Diciembre 2026 · Uso interno · Use Siguiente para avanzar</p>
         </div>
       </section>
@@ -84,9 +89,9 @@
             <div class="card"><h3>Depreciación</h3><p>Cálculo mensual y reportes oficiales sobre la misma base Oracle.</p></div>
             <div class="card"><h3>Administración</h3><p>Rubros, regionales, oficinas, funcionarios, ubicaciones, financiadores y secuencias.</p></div>
           </div>
-          <div class="banner">Tecnología vigente: <b>Struts 1.1 + JSP + paquete Oracle pg_activos</b>. El login pide regional y financiador. No hay API para un celular.</div>
+          <div class="banner">Tecnología vigente: <b>Struts 1.1 + JSP + Jasper + paquete Oracle pg_activos</b>. El login pide regional y financiador. No hay API para un celular.</div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>2 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>2 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -105,7 +110,7 @@
             </tbody>
           </table>
         </div>
-        <div class="foot"><span>Fuente: pantallas y procedimientos pg_activos del SAF actual</span><span>3 / 12</span></div>
+        <div class="foot"><span>Fuente: pantallas y procedimientos pg_activos del SAF actual</span><span>3 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -117,7 +122,7 @@
           <div class="card"><h3>Sin identidad técnica única</h3><p>La llave es compuesta. El código de barras se deriva. El celular necesita una búsqueda directa, única e indexada.</p></div>
           <div class="card"><h3>Sin evidencia ni sincronización</h3><p>No hay tablas para dispositivo, lectura, foto, diferencia ni lote de sincronización. Por eso hoy se depende del lector y de la planilla.</p></div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>4 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>4 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -132,7 +137,62 @@
             <figure><img src="pantallas/pantalla-5.png" alt="Asignación"><figcaption>Asignación</figcaption></figure>
           </div>
         </div>
-        <div class="foot"><span>Pantallas ilustrativas · datos de ejemplo</span><span>5 / 12</span></div>
+        <div class="foot"><span>Pantallas ilustrativas · datos de ejemplo</span><span>5 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Nueva plataforma</div><h1>Las mismas funciones del SAF, ahora en Angular y NestJS</h1></div>
+        <div class="body">
+          <div class="grid4">
+            <div class="card"><h3>Angular</h3><p>Pantallas de escritorio: acceso, activos, actas, inventario, revalúos, depreciación y reportes.</p></div>
+            <div class="card"><h3>NestJS</h3><p>API institucional. Autentica, consulta Oracle y entrega el JSON de cada reporte.</p></div>
+            <div class="card"><h3>Oracle</h3><p>Sigue el maestro, los catálogos, los revalúos y la depreciación.</p></div>
+            <div class="card"><h3>Carbone</h3><p>Plantillas de actas, inventario y depreciación. Salida PDF, DOCX y XLSX.</p></div>
+          </div>
+          <div class="banner">El usuario sigue eligiendo regional y financiador. El código de barras no cambia. Lo que cambia es la pantalla, el API y el motor de reportes.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>6 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Pantallas web · Angular</div><h1>Acceso, panel, consulta y ficha del bien</h1></div>
+        <div class="body">
+          <div class="desks">
+            <figure><img src="pantallas/web-01-acceso.png" alt="Acceso"><figcaption>Acceso con regional y financiador</figcaption></figure>
+            <figure><img src="pantallas/web-02-inicio.png" alt="Inicio"><figcaption>Panel del ciclo patrimonial</figcaption></figure>
+            <figure><img src="pantallas/web-03-activos.png" alt="Activos"><figcaption>Consulta de activos</figcaption></figure>
+            <figure><img src="pantallas/web-04-ficha.png" alt="Ficha"><figcaption>Ficha con código de barras y valores</figcaption></figure>
+          </div>
+        </div>
+        <div class="foot"><span>Pantallas ilustrativas · datos de ejemplo · <a href="pantallas/web-saf.html" style="color:var(--navy);">abrir prototipo</a></span><span>7 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Pantallas web · Angular</div><h1>Actas, inventario, revalúos y depreciación</h1></div>
+        <div class="body">
+          <div class="desks">
+            <figure><img src="pantallas/web-05-actas.png" alt="Actas"><figcaption>Acta de entrega, devolución, transferencia y baja</figcaption></figure>
+            <figure><img src="pantallas/web-06-inventario.png" alt="Inventario"><figcaption>Campaña de inventario y diferencias</figcaption></figure>
+            <figure><img src="pantallas/web-07-revaluos.png" alt="Revalúos"><figcaption>Revalúos en bolivianos, dólares y UFV</figcaption></figure>
+            <figure><img src="pantallas/web-08-depreciacion.png" alt="Depreciación"><figcaption>Depreciación mensual</figcaption></figure>
+          </div>
+        </div>
+        <div class="foot"><span>Mismos módulos del SAF actual</span><span>8 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Reportes de activos · Carbone</div><h1>Los reportes oficiales se generan con plantillas</h1></div>
+        <div class="body">
+          <div class="desks two">
+            <figure><img src="pantallas/web-09-reportes.png" alt="Catálogo Carbone"><figcaption>Catálogo: oficina, responsable, inventario, bajas y actas</figcaption></figure>
+            <figure><img src="pantallas/web-10-salida.png" alt="PDF Carbone"><figcaption>Inventario general emitido por Carbone</figcaption></figure>
+          </div>
+        </div>
+        <div class="foot"><span>NestJS arma el JSON · Carbone genera PDF, DOCX y XLSX</span><span>9 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -147,7 +207,7 @@
           </div>
           <div class="banner" style="margin-top:14px;">La depreciación y los revalúos siguen leyendo el maestro y su historial. La app escribe primero en tablas de campo. El encargado confirma y recién entonces se actualiza la custodia.</div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>6 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>10 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -168,7 +228,7 @@
             </tbody>
           </table>
         </div>
-        <div class="foot"><span>Los nombres son de diseño; se ajustan al esquema Oracle institucional</span><span>7 / 12</span></div>
+        <div class="foot"><span>Los nombres son de diseño; se ajustan al esquema Oracle institucional</span><span>11 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -176,9 +236,9 @@
         <div class="head"><div class="kicker">Convivencia</div><h1>El sistema actual sigue operando mientras entra el nuevo modelo</h1></div>
         <div class="body">
           <div class="grid3">
-            <div class="card"><h3>Hoy</h3><p>Struts llama a pg_activos. Inventario por Excel. Actas en escritorio. Revalúos y depreciación en Oracle.</p></div>
-            <div class="card"><h3>Transición</h3><p>Un API lee el activo por código de barras. La app graba lecturas. Vistas Oracle muestran el maestro actual a la app.</p></div>
-            <div class="card"><h3>Después</h3><p>La custodia confirmada actualiza el SAF. Las actas pueden nacer desde la campaña. Struts se apaga por módulo.</p></div>
+            <div class="card"><h3>Hoy</h3><p>Struts y Jasper llaman a pg_activos. Inventario por Excel. Actas en escritorio. Revalúos y depreciación en Oracle.</p></div>
+            <div class="card"><h3>Transición</h3><p>NestJS lee el activo por código de barras. Angular y el celular graban. Carbone emite los reportes actuales.</p></div>
+            <div class="card"><h3>Después</h3><p>La custodia confirmada actualiza el SAF. Angular reemplaza las pantallas Struts módulo por módulo.</p></div>
           </div>
           <div class="banner">
             <span class="pill">Código de barras vigente</span>
@@ -188,7 +248,7 @@
             <span class="pill">Sin reetiquetar el país</span>
           </div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>8 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>12 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -201,8 +261,9 @@
           <div class="card"><h3>Diferencias controladas</h3><p>Un hallazgo en otra oficina no pisa el sistema. Queda pendiente hasta que el encargado confirme.</p></div>
           <div class="card"><h3>Trabajo sin red</h3><p>Fronteras y depósitos guardan la cola en el teléfono. Al sincronizar no se duplican lecturas.</p></div>
           <div class="card"><h3>Contabilidad protegida</h3><p>Revalúos y depreciación no se reescriben. Siguen sobre Oracle, con cuadre antes de cualquier cambio.</p></div>
+          <div class="card"><h3>Reportes con Carbone</h3><p>Las plantillas oficiales se mantienen. NestJS entrega el dato y Carbone genera PDF, DOCX y XLSX.</p></div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>9 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>13 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -218,11 +279,13 @@
               <tr><td class="k">Dato de custodia</td><td>Dentro de la ficha del activo</td><td>Tabla vigente + historial de movimientos</td></tr>
               <tr><td class="k">Evidencia</td><td>No queda en la base</td><td>Foto, usuario, hora y dispositivo</td></tr>
               <tr><td class="k">Sin red</td><td>No está previsto</td><td>Cola local y sincronización</td></tr>
+              <tr><td class="k">Pantallas web</td><td>Struts 1.1 y JSP</td><td>Angular sobre API NestJS</td></tr>
+              <tr><td class="k">Reportes</td><td>Jasper PDF y Excel</td><td>Carbone con plantillas oficiales</td></tr>
               <tr><td class="k">Contabilidad</td><td>Oracle y pg_activos</td><td>Se conserva y se consulta</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>10 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>14 / 16</span></div>
       </section>
 
       <section class="slide">
@@ -232,11 +295,11 @@
           <div class="grid3">
             <div class="card"><h3>1. Base y consulta</h3><p>Crear saf_bien, índice único del código y API de ficha. El celular ya identifica un activo real.</p></div>
             <div class="card"><h3>2. Piloto de campo</h3><p>Campaña, lecturas, fotos y diferencias en una regional. Se mide contra el circuito Excel.</p></div>
-            <div class="card"><h3>3. Nacional</h3><p>Se replica a las demás regionales. Recién después se modernizan pantallas web y se apaga Struts.</p></div>
+            <div class="card"><h3>3. Nacional</h3><p>Se replica a las demás regionales. Angular, NestJS y Carbone cubren las pantallas y los reportes.</p></div>
           </div>
           <div class="banner">Primero se ordena el dato. Después se cambia la pantalla. La depreciación se toca al final.</div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>11 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>15 / 16</span></div>
       </section>
 
       <section class="slide dark">
@@ -247,16 +310,17 @@
           <p style="font-size:20px;margin:10px 0;">2. Definir regional piloto y celulares institucionales.</p>
           <p style="font-size:20px;margin:10px 0;">3. Crear el índice único del código de barras y la consulta de ficha.</p>
           <p style="font-size:20px;margin:10px 0;">4. Probar inventario y asignación en campo, con y sin red.</p>
-          <p style="color:var(--soft);font-size:20px;margin-top:26px;">Se conserva el SAF actual. Se mejora la base para que el inventario nacional nazca junto al bien.</p>
+          <p style="font-size:20px;margin:10px 0;">5. Publicar pantallas Angular y reportes Carbone sobre el API NestJS.</p>
+          <p style="color:var(--soft);font-size:20px;margin-top:26px;">Se conserva el SAF actual. Se mejora la base, la pantalla y el reporte de activos.</p>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos · Diciembre 2026</span><span>12 / 12</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos · Diciembre 2026</span><span>16 / 16</span></div>
       </section>
 
     </div>
 
     <div class="nav">
       <button type="button" id="prev">Anterior</button>
-      <div class="meta" id="meta">1 / 12</div>
+      <div class="meta" id="meta">1 / 16</div>
       <button type="button" id="next">Siguiente</button>
     </div>
   </div>

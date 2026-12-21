@@ -10,7 +10,8 @@ La carpeta `pantallas` debe quedar junto al HTML para que se vean las pantallita
 
 ## Contenido
 
-- `SAF2-Propuesta-Aduana.html`: sistema actual, nueva base de datos y ventajas
+- `SAF2-Propuesta-Aduana.html`: sistema actual, nueva base de datos, pantallas Angular y reportes Carbone
+- `pantallas/web-saf.html`: prototipo navegable de las pantallas web
 - `SAF2-Propuesta-corta.html` / `.pptx`: versión breve con pantallitas
 - `SAF2-Propuesta.html` / `.pptx`: versión completa
 - `index.html`: acceso a las presentaciones

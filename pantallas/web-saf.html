@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAF 2.0 · Pantallas web Angular</title>
+  <style>
+    :root {
+      --navy:#0b2e4a; --deep:#071f33; --gold:#c4962c; --soft:#e8d596;
+      --ink:#1a2332; --muted:#5c6b7a; --line:#d5dee7; --bg:#f3f6f9; --white:#fff;
+      --ok:#1e7a46; --warn:#b57612;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { height:100%; overflow:hidden; font-family:"Segoe UI",Calibri,sans-serif; background:var(--bg); color:var(--ink); }
+    .app { height:100vh; display:flex; flex-direction:column; background:var(--bg); }
+    .screen { display:none; height:100%; }
+    .screen.on { display:flex; flex-direction:column; }
+    .login { height:100%; display:grid; grid-template-columns:1.05fr .95fr; background:var(--deep); }
+    .login-brand { padding:64px 56px; color:#fff; position:relative; }
+    .login-brand:before { content:""; position:absolute; left:0; top:0; bottom:0; width:10px; background:var(--gold); }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; font-size:12px; }
+    .login-brand h1 { font-size:40px; line-height:1.12; margin:18px 0 14px; }
+    .login-brand p { color:#d5dee7; font-size:18px; max-width:460px; line-height:1.4; }
+    .stack { margin-top:36px; display:grid; gap:10px; max-width:420px; }
+    .stack div { background:#0d314d; border:1px solid #1e4a6b; border-radius:10px; padding:12px 14px; color:#e8eef4; font-size:14px; }
+    .stack b { color:var(--gold); }
+    .login-card { background:#fff; margin:48px 48px 48px 0; border-radius:16px; padding:36px 34px; box-shadow:0 18px 40px rgba(0,0,0,.22); }
+    .login-card h2 { color:var(--navy); font-size:26px; margin-bottom:6px; }
+    .login-card .sub { color:var(--muted); margin-bottom:22px; }
+    label { display:block; color:var(--navy); font-size:13px; font-weight:700; margin:12px 0 6px; }
+    input, select { width:100%; border:1px solid var(--line); border-radius:8px; padding:11px 12px; font-size:15px; background:#fff; color:var(--ink); }
+    .btn { border:0; border-radius:8px; padding:11px 16px; font-weight:700; cursor:pointer; font-size:15px; }
+    .btn.gold { background:var(--gold); color:var(--navy); }
+    .btn.navy { background:var(--navy); color:#fff; }
+    .btn.ghost { background:#fff; color:var(--navy); border:1px solid var(--line); }
+    .btn.block { width:100%; margin-top:20px; padding:13px; }
+    .shell { display:grid; grid-template-columns:232px 1fr; height:100%; }
+    .side { background:var(--navy); color:#fff; padding:18px 12px; display:flex; flex-direction:column; }
+    .brand { padding:6px 10px 16px; border-bottom:1px solid #1e4a6b; margin-bottom:12px; }
+    .brand small { color:var(--gold); font-weight:700; letter-spacing:.1em; font-size:11px; }
+    .brand b { display:block; margin-top:4px; font-size:18px; }
+    .side a { display:block; color:#d5dee7; text-decoration:none; padding:9px 12px; border-radius:8px; margin:2px 0; font-size:14px; }
+    .side a.on, .side a:hover { background:#134066; color:#fff; }
+    .side .grow { flex:1; }
+    .side .tech { color:var(--soft); font-size:11px; padding:10px; line-height:1.4; }
+    .main { display:flex; flex-direction:column; min-width:0; }
+    .top { height:58px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 22px; }
+    .top .who { color:var(--muted); font-size:13px; }
+    .top .who b { color:var(--navy); }
+    .page { padding:18px 22px 16px; overflow:hidden; flex:1; }
+    h1.page-title { color:var(--navy); font-size:24px; }
+    .lead { color:var(--muted); margin:4px 0 14px; font-size:14px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .kpi span { color:var(--muted); font-size:12px; }
+    .kpi b { display:block; color:var(--navy); font-size:26px; margin-top:4px; }
+    .grid2 { display:grid; grid-template-columns:1.3fr .7fr; gap:12px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .card h3 { color:var(--navy); font-size:16px; margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; background:#fff; }
+    th, td { padding:8px 9px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--navy); background:#f7fafc; font-size:12px; }
+    .toolbar { display:flex; gap:8px; margin-bottom:12px; align-items:center; }
+    .toolbar input, .toolbar select { width:auto; min-width:180px; }
+    .chip { display:inline-block; border-radius:999px; padding:3px 8px; font-size:11px; font-weight:700; }
+    .chip.ok { background:#e8f3ea; color:var(--ok); }
+    .chip.warn { background:#fff4de; color:var(--warn); }
+    .chip.navy { background:#eef3f7; color:var(--navy); }
+    .form { display:grid; grid-template-columns:repeat(4,1fr); gap:10px 12px; }
+    .form .span2 { grid-column:span 2; }
+    .form .span4 { grid-column:span 4; }
+    .muted { color:var(--muted); }
+    .note { margin-top:10px; background:#eef3f7; color:var(--navy); border-radius:8px; padding:10px 12px; font-size:13px; }
+    .reports { display:grid; grid-template-columns:1.1fr .9fr; gap:12px; }
+    .rep { display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px solid #eef2f6; font-size:13px; }
+    .paper { background:#fff; border:1px solid var(--line); min-height:520px; padding:22px 24px; }
+    .paper h2 { text-align:center; color:var(--navy); font-size:16px; }
+    .paper .meta { text-align:center; color:var(--muted); font-size:12px; margin:4px 0 12px; }
+    .tiny { font-size:11px; }
+    .menu-mini { display:none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="screen" id="acceso">
+      <div class="login">
+        <div class="login-brand">
+          <div class="kicker">ADUANA NACIONAL</div>
+          <h1>Sistema de Activos Fijos</h1>
+          <p>Las mismas reglas del SAF actual: usuario, regional y financiador. La pantalla nueva corre en Angular y consume el API NestJS.</p>
+          <div class="stack">
+            <div><b>Angular</b> · pantallas de escritorio</div>
+            <div><b>NestJS</b> · API institucional</div>
+            <div><b>Oracle</b> · maestro y depreciación</div>
+            <div><b>Carbone</b> · reportes de activos</div>
+          </div>
+        </div>
+        <div class="login-card">
+          <h2>Ingreso al sistema</h2>
+          <p class="sub">Seleccione regional y financiador, igual que hoy.</p>
+          <label>Usuario</label>
+          <input value="Usuario institucional" readonly />
+          <label>Clave</label>
+          <input type="password" value="********" readonly />
+          <label>Regional</label>
+          <select><option>Oficina Central</option><option>La Paz</option><option>Santa Cruz</option></select>
+          <label>Financiador</label>
+          <select><option>TGN</option><option>Recursos propios</option></select>
+          <button class="btn gold block" data-go="inicio">Ingresar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="inicio">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a class="on" data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Angular · NestJS · Oracle<br>Carbone para reportes</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Oficina Central · TGN</div><div class="who">Usuario institucional · <b>Patrimonio</b></div></div>
+          <div class="page">
+            <h1 class="page-title">Panel de activos fijos</h1>
+            <p class="lead">El menú replica el ciclo actual: alta, actas, inventario, revalúo, depreciación y reportes.</p>
+            <div class="kpis">
+              <div class="kpi"><span>Bienes vigentes</span><b>4.812</b></div>
+              <div class="kpi"><span>Actas del mes</span><b>37</b></div>
+              <div class="kpi"><span>Inventario 2026</span><b>68%</b></div>
+              <div class="kpi"><span>Pendientes de baja</span><b>12</b></div>
+            </div>
+            <div class="grid2">
+              <div class="card">
+                <h3>Movimientos recientes</h3>
+                <table>
+                  <tr><th>Acta</th><th>Tipo</th><th>Bien</th><th>Destino</th></tr>
+                  <tr><td>E-214</td><td>Entrega</td><td>010100245</td><td>Almacén Central</td></tr>
+                  <tr><td>T-088</td><td>Transferencia</td><td>010100198</td><td>Sistemas</td></tr>
+                  <tr><td>D-041</td><td>Devolución</td><td>010100077</td><td>Patrimonio</td></tr>
+                  <tr><td>B-019</td><td>Baja</td><td>010100012</td><td>Fuera de uso</td></tr>
+                </table>
+              </div>
+              <div class="card">
+                <h3>Qué cambia por detrás</h3>
+                <p class="muted">Angular muestra la ficha. NestJS consulta Oracle. Carbone arma el PDF oficial. El código de barras sigue igual.</p>
+                <div class="note">API: GET /activos/{codigoBarra}<br>Reporte: POST /reportes/carbone</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="activos">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a class="on" data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Búsqueda por código de barras único</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Activos · Oficina Central</div><div class="who">TGN · <b>Usuario institucional</b></div></div>
+          <div class="page">
+            <h1 class="page-title">Consulta de activos</h1>
+            <p class="lead">Alta y consulta con los mismos datos del SAF: rubro, regional, código, oficina, funcionario y valores.</p>
+            <div class="toolbar">
+              <input placeholder="Código de barras, serie o descripción" value="010100245" />
+              <select><option>Todos los rubros</option><option>Equipo de computación</option></select>
+              <select><option>Todas las oficinas</option><option>Almacén Central</option></select>
+              <button class="btn navy">Buscar</button>
+              <button class="btn gold" data-go="ficha">Nuevo activo</button>
+            </div>
+            <div class="card" style="padding:0; overflow:hidden;">
+              <table>
+                <tr><th>Código</th><th>Descripción</th><th>Oficina</th><th>Funcionario</th><th>Estado</th><th>Valor Bs</th></tr>
+                <tr><td>010100245</td><td>Computadora portátil</td><td>Almacén Central</td><td>Custodio 214</td><td><span class="chip ok">Bueno</span></td><td>8.450,00</td></tr>
+                <tr><td>010100198</td><td>Impresora láser</td><td>Sistemas</td><td>Custodio 088</td><td><span class="chip ok">Bueno</span></td><td>3.120,00</td></tr>
+                <tr><td>010100077</td><td>Escritorio metálico</td><td>Patrimonio</td><td>Custodio 041</td><td><span class="chip warn">Regular</span></td><td>1.280,00</td></tr>
+                <tr><td>010100012</td><td>Monitor 24 pulgadas</td><td>Archivo</td><td>Custodio 019</td><td><span class="chip navy">En baja</span></td><td>960,00</td></tr>
+                <tr><td>010200331</td><td>Camioneta institucional</td><td>Transportes</td><td>Custodio 301</td><td><span class="chip ok">Bueno</span></td><td>186.000,00</td></tr>
+              </table>
+            </div>
+            <div class="note">NestJS resuelve el código de barras en un índice único. El correlativo actual se conserva: rubro + regional + número.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="ficha">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a class="on" data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Ficha Angular · datos Oracle</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Ficha del bien 010100245</div><div class="who">Etiqueta vigente · <b>QR + barras</b></div></div>
+          <div class="page">
+            <h1 class="page-title">Activo fijo</h1>
+            <p class="lead">Campos del alta actual: grupo, partida, compra, serie, valores en Bs, $us y UFV.</p>
+            <div class="card">
+              <div class="form">
+                <div><label>Rubro</label><input value="01 Equipo de computación" /></div>
+                <div><label>Regional</label><input value="01 Oficina Central" /></div>
+                <div><label>Código</label><input value="00245" /></div>
+                <div><label>Código de barras</label><input value="010100245" /></div>
+                <div class="span2"><label>Descripción</label><input value="Computadora portátil institucional" /></div>
+                <div><label>Marca</label><input value="Institucional" /></div>
+                <div><label>Nro. serie</label><input value="SN-88421" /></div>
+                <div><label>Oficina</label><input value="Almacén Central" /></div>
+                <div><label>Funcionario</label><input value="Custodio 214" /></div>
+                <div><label>Ubicación</label><input value="Piso 2 · Ambiente 214" /></div>
+                <div><label>Estado</label><input value="Bueno" /></div>
+                <div><label>Fecha compra</label><input value="12/03/2024" /></div>
+                <div><label>Valor compra Bs</label><input value="8.450,00" /></div>
+                <div><label>Valor $us</label><input value="1.214,08" /></div>
+                <div><label>Vida útil</label><input value="48 meses" /></div>
+              </div>
+              <div class="toolbar" style="margin-top:14px;">
+                <button class="btn navy">Guardar</button>
+                <button class="btn ghost" data-go="reportes">Imprimir ficha Carbone</button>
+                <button class="btn ghost" data-go="activos">Volver</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="actas">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a class="on" data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Entrega, devolución, transferencia y baja</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Actas de asignación</div><div class="who">Secuencia por regional y tipo</div></div>
+          <div class="page">
+            <h1 class="page-title">Acta de entrega</h1>
+            <p class="lead">El circuito actual se mantiene: origen, destino, bienes y confirmación. Carbone imprime el acta oficial.</p>
+            <div class="grid2">
+              <div class="card">
+                <div class="form" style="grid-template-columns:1fr 1fr;">
+                  <div><label>Tipo de acta</label><select><option>Entrega</option><option>Devolución</option><option>Transferencia</option><option>Baja</option></select></div>
+                  <div><label>Número</label><input value="E-214" /></div>
+                  <div><label>Fecha</label><input value="21/12/2026" /></div>
+                  <div><label>Oficina destino</label><input value="Almacén Central" /></div>
+                  <div class="span2"><label>Funcionario destino</label><input value="Custodio 214" /></div>
+                </div>
+                <div class="note">Al confirmar, NestJS actualiza la custodia. El acta PDF sale de la plantilla Carbone acta-entrega.docx.</div>
+                <div class="toolbar" style="margin-top:12px;">
+                  <button class="btn navy">Confirmar acta</button>
+                  <button class="btn gold" data-go="salida">Vista previa Carbone</button>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Bienes del acta</h3>
+                <table>
+                  <tr><th>Código</th><th>Descripción</th><th>Estado</th></tr>
+                  <tr><td>010100245</td><td>Computadora portátil</td><td>Bueno</td></tr>
+                  <tr><td>010100246</td><td>Cargador</td><td>Bueno</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="inventario">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a class="on" data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Campaña en lugar de Excel</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Inventario nacional 2026</div><div class="who">Avance por regional</div></div>
+          <div class="page">
+            <h1 class="page-title">Campaña de inventario</h1>
+            <p class="lead">El encargado ve las lecturas de la campaña, las diferencias y el cierre por regional.</p>
+            <div class="kpis">
+              <div class="kpi"><span>Esperados</span><b>4.812</b></div>
+              <div class="kpi"><span>Leídos</span><b>3.271</b></div>
+              <div class="kpi"><span>Diferencias</span><b>46</b></div>
+              <div class="kpi"><span>Sin etiqueta</span><b>9</b></div>
+            </div>
+            <div class="card" style="padding:0;">
+              <table>
+                <tr><th>Código</th><th>Oficina sistema</th><th>Oficina hallada</th><th>Resultado</th><th>Evidencia</th></tr>
+                <tr><td>010100245</td><td>Almacén Central</td><td>Almacén Central</td><td><span class="chip ok">Conforme</span></td><td>Foto</td></tr>
+                <tr><td>010100198</td><td>Sistemas</td><td>Archivo</td><td><span class="chip warn">Otra oficina</span></td><td>Foto</td></tr>
+                <tr><td>010100077</td><td>Patrimonio</td><td>—</td><td><span class="chip warn">Faltante</span></td><td>—</td></tr>
+                <tr><td>019999001</td><td>—</td><td>Almacén Central</td><td><span class="chip navy">Sobrante</span></td><td>Foto</td></tr>
+              </table>
+            </div>
+            <div class="toolbar" style="margin-top:12px;">
+              <button class="btn ghost" data-go="reportes">Reporte de faltantes Carbone</button>
+              <button class="btn navy">Cerrar campaña</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="revaluos">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a class="on" data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Historial de valor en Oracle</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Revalúos y mejoras</div><div class="who">Bolivianos · dólares · UFV</div></div>
+          <div class="page">
+            <h1 class="page-title">Revalúo del bien 010100245</h1>
+            <p class="lead">Se conserva el historial actual. Angular solo presenta el cálculo que sigue en Oracle.</p>
+            <div class="card">
+              <div class="form">
+                <div><label>Documento</label><input value="REV-2026-018" /></div>
+                <div><label>Fecha</label><input value="15/11/2026" /></div>
+                <div><label>Valor actual Bs</label><input value="8.450,00" /></div>
+                <div><label>Nuevo valor Bs</label><input value="8.112,40" /></div>
+                <div><label>Valor $us</label><input value="1.165,57" /></div>
+                <div><label>Valor UFV</label><input value="2.984,10" /></div>
+                <div><label>Vida útil</label><input value="48 meses" /></div>
+                <div><label>Depreciable</label><input value="Sí" /></div>
+              </div>
+              <div class="note">NestJS no reescribe la depreciación. Envía el revalúo al procedimiento Oracle vigente.</div>
+            </div>
+            <div class="card" style="margin-top:12px; padding:0;">
+              <table>
+                <tr><th>Fecha</th><th>Documento</th><th>Valor Bs</th><th>UFV</th><th>Vida útil</th></tr>
+                <tr><td>12/03/2024</td><td>Alta</td><td>8.450,00</td><td>3.210,44</td><td>48</td></tr>
+                <tr><td>15/11/2026</td><td>REV-2026-018</td><td>8.112,40</td><td>2.984,10</td><td>48</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="depreciacion">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a class="on" data-go="depreciacion">Depreciación</a>
+          <a data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Cálculo mensual institucional</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Depreciación · noviembre 2026</div><div class="who">Expresado en bolivianos</div></div>
+          <div class="page">
+            <h1 class="page-title">Depreciación mensual</h1>
+            <p class="lead">Misma corrida actual. La pantalla Angular dispara el cálculo y Carbone emite el inventario general.</p>
+            <div class="toolbar">
+              <select><option>Noviembre 2026</option></select>
+              <select><option>Oficina Central</option></select>
+              <button class="btn navy">Calcular</button>
+              <button class="btn gold" data-go="salida">Reporte Carbone</button>
+            </div>
+            <div class="card" style="padding:0;">
+              <table>
+                <tr><th>Código</th><th>Detalle</th><th>Vida útil</th><th>Valor adquisición</th><th>Dep. gestión</th><th>Valor residual</th></tr>
+                <tr><td>010100245</td><td>Computadora portátil</td><td>48</td><td>8.450,00</td><td>1.936,46</td><td>6.513,54</td></tr>
+                <tr><td>010100198</td><td>Impresora láser</td><td>48</td><td>3.120,00</td><td>715,00</td><td>2.405,00</td></tr>
+                <tr><td>010100077</td><td>Escritorio metálico</td><td>120</td><td>1.280,00</td><td>128,00</td><td>1.152,00</td></tr>
+              </table>
+            </div>
+            <div class="note">Los reportes de depreciación usan plantillas Carbone, con los mismos cortes por rubro y regional.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="reportes">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a class="on" data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Plantillas DOCX / XLSX · salida PDF</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Reportes de activos</div><div class="who">Carbone · NestJS</div></div>
+          <div class="page">
+            <h1 class="page-title">Catálogo de reportes</h1>
+            <p class="lead">Se mantienen los reportes actuales. Carbone genera el PDF, DOCX y XLSX oficiales.</p>
+            <div class="reports">
+              <div class="card">
+                <h3>Reportes vigentes del SAF</h3>
+                <div class="rep"><span>Activos por oficina</span><span class="chip navy">consulta</span></div>
+                <div class="rep"><span>Activos por responsable</span><span class="chip navy">consulta</span></div>
+                <div class="rep"><span>Inventario por regional</span><span class="chip navy">inventario</span></div>
+                <div class="rep"><span>Faltantes y sobrantes</span><span class="chip navy">inventario</span></div>
+                <div class="rep"><span>Incorporación de activos</span><span class="chip navy">altas</span></div>
+                <div class="rep"><span>Bajas por rubro</span><span class="chip navy">bajas</span></div>
+                <div class="rep"><span>Inventario general / depreciación</span><span class="chip navy">contable</span></div>
+                <div class="rep"><span>Acta de entrega, transferencia y baja</span><span class="chip navy">actas</span></div>
+              </div>
+              <div class="card">
+                <h3>Generar con Carbone</h3>
+                <label>Reporte</label>
+                <select><option>Inventario general de activos fijos</option></select>
+                <label>Regional</label>
+                <select><option>Oficina Central</option></select>
+                <label>Formato</label>
+                <select><option>PDF</option><option>DOCX</option><option>XLSX</option></select>
+                <label>Plantilla</label>
+                <input value="inventario-general.docx" />
+                <button class="btn gold block" data-go="salida">Generar reporte</button>
+                <div class="note">NestJS arma el JSON desde Oracle. Carbone combina la plantilla y devuelve el archivo.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="salida">
+      <div class="shell">
+        <aside class="side">
+          <div class="brand"><small>ADUANA NACIONAL</small><b>SAF 2.0</b></div>
+          <a data-go="inicio">Inicio</a>
+          <a data-go="activos">Activos</a>
+          <a data-go="actas">Actas</a>
+          <a data-go="inventario">Inventario</a>
+          <a data-go="revaluos">Revalúos</a>
+          <a data-go="depreciacion">Depreciación</a>
+          <a class="on" data-go="reportes">Reportes Carbone</a>
+          <div class="grow"></div>
+          <div class="tech">Vista previa del PDF</div>
+        </aside>
+        <div class="main">
+          <div class="top"><div>Reporte generado</div><div class="who">inventario-general.pdf · Carbone</div></div>
+          <div class="page">
+            <div class="toolbar">
+              <button class="btn ghost" data-go="reportes">Volver al catálogo</button>
+              <button class="btn navy">Descargar PDF</button>
+              <button class="btn gold">Descargar XLSX</button>
+            </div>
+            <div class="paper">
+              <div class="kicker" style="text-align:center;">ADUANA NACIONAL · SISTEMA DE ACTIVOS FIJOS</div>
+              <h2>Inventario General de Activos Fijos</h2>
+              <p class="meta">(Expresado en Bolivianos) · Oficina Central · 30/11/2026 · Plantilla Carbone</p>
+              <table class="tiny">
+                <tr><th>Unidad</th><th>Código</th><th>Detalle</th><th>Vida útil</th><th>Valor adquisición</th><th>Dep. gestión</th><th>Valor residual</th></tr>
+                <tr><td>01</td><td>010100245</td><td>Computadora portátil</td><td>48</td><td>8.450,00</td><td>1.936,46</td><td>6.513,54</td></tr>
+                <tr><td>01</td><td>010100198</td><td>Impresora láser</td><td>48</td><td>3.120,00</td><td>715,00</td><td>2.405,00</td></tr>
+                <tr><td>01</td><td>010100077</td><td>Escritorio metálico</td><td>120</td><td>1.280,00</td><td>128,00</td><td>1.152,00</td></tr>
+                <tr><td>01</td><td>010200331</td><td>Camioneta institucional</td><td>60</td><td>186.000,00</td><td>37.200,00</td><td>148.800,00</td></tr>
+              </table>
+              <p class="meta" style="margin-top:18px;">NestJS → JSON patrimonial → Carbone → PDF oficial. Los cortes por rubro, oficina y regional se mantienen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const screens = [...document.querySelectorAll(".screen")];
+    function show(id) {
+      const target = document.getElementById(id) ? id : "acceso";
+      screens.forEach(s => s.classList.toggle("on", s.id === target));
+      if (location.hash !== "#" + target) history.replaceState(null, "", "#" + target);
+    }
+    document.querySelectorAll("[data-go]").forEach(el => {
+      el.addEventListener("click", () => show(el.getAttribute("data-go")));
+    });
+    window.addEventListener("hashchange", () => show(location.hash.replace("#", "")));
+    show(location.hash.replace("#", "") || "acceso");
+  </script>
+</body>
+</html>
