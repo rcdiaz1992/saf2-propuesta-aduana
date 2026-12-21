@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Pantallitas SAF móvil</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 390px; height: 844px; overflow: hidden; background: #f4f7fa; font-family: Calibri, "Segoe UI", sans-serif; }
+    .phone { width: 390px; height: 844px; background: #f4f7fa; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .status { height: 28px; background: #0b2e4a; color: #e8d596; font-size: 12px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; }
+    .top { background: #0b2e4a; color: #fff; padding: 10px 16px 16px; }
+    .top small { color: #c4962c; font-weight: 700; letter-spacing: .08em; font-size: 11px; }
+    .top h1 { font-size: 22px; margin-top: 4px; }
+    .top p { color: #d5dee7; font-size: 13px; margin-top: 4px; }
+    .body { flex: 1; padding: 14px 14px 78px; overflow: hidden; }
+    .card { background: #fff; border: 1px solid #d5dee7; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .label { color: #5c6b7a; font-size: 12px; }
+    .value { color: #1a2332; font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .row { display: flex; justify-content: space-between; gap: 8px; }
+    .btn { display: block; width: 100%; border: 0; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 700; text-align: center; }
+    .btn.gold { background: #c4962c; color: #0b2e4a; }
+    .btn.navy { background: #0b2e4a; color: #fff; }
+    .btn.ghost { background: #fff; color: #0b2e4a; border: 1px solid #d5dee7; }
+    .field { background: #fff; border: 1px solid #d5dee7; border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+    .field span { display: block; color: #5c6b7a; font-size: 12px; }
+    .field b { display: block; margin-top: 3px; color: #1a2332; font-size: 15px; }
+    .scan {
+      height: 240px; border-radius: 16px; background: #10283c; position: relative; overflow: hidden; margin-bottom: 12px;
+    }
+    .scan:before {
+      content: ""; position: absolute; inset: 38px 48px; border: 2px solid #c4962c; border-radius: 12px;
+    }
+    .scan .line { position: absolute; left: 58px; right: 58px; top: 140px; height: 2px; background: #e8d596; }
+    .scan p { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #e8d596; font-size: 13px; }
+    .chip { display: inline-block; background: #e8f3ea; color: #1e7a46; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    .chip.warn { background: #fff4de; color: #b57612; }
+    .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #d5dee7; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .nav div { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #5c6b7a; font-size: 11px; gap: 3px; }
+    .nav .on { color: #0b2e4a; font-weight: 700; }
+    .dot { width: 18px; height: 18px; border-radius: 50%; background: #d5dee7; }
+    .nav .on .dot { background: #c4962c; }
+    .logo {
+      width: 64px; height: 64px; border-radius: 16px; background: #0b2e4a; color: #c4962c;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin: 18px auto 10px;
+    }
+    .center { text-align: center; }
+    .muted { color: #5c6b7a; font-size: 13px; }
+    .list div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eef2f6; font-size: 14px; }
+    .photo { height: 92px; border-radius: 10px; background: linear-gradient(180deg, #d9e3ec, #c5d2de); margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- 1 ACCESO -->
+  <section class="phone hidden" id="s1">
+    <div class="status"><span>09:14</span><span>ANB · 84%</span></div>
+    <div class="body" style="padding-top:36px;">
+      <div class="logo">AN</div>
+      <div class="center">
+        <h1 style="color:#0b2e4a;font-size:24px;">SAF Móvil</h1>
+        <p class="muted" style="margin-top:6px;">Aduana Nacional · Activos Fijos</p>
+      </div>
+      <div style="margin-top:28px;">
+        <div class="field"><span>Usuario</span><b>Usuario institucional</b></div>
+        <div class="field"><span>Regional</span><b>Oficina Central</b></div>
+        <div class="field"><span>Campaña</span><b>Inventario nacional 2026</b></div>
+        <button class="btn gold">Ingresar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ESCANER -->
+  <section class="phone hidden" id="s2">
+    <div class="status"><span>09:18</span><span>Sin red · cola 3</span></div>
+    <div class="top">
+      <small>INVENTARIO</small>
+      <h1>Escanear bien</h1>
+      <p>Código de barras o QR</p>
+    </div>
+    <div class="body">
+      <div class="scan"><div class="line"></div><p>Apunte la cámara a la etiqueta</p></div>
+      <div class="card">
+        <div class="label">Última lectura</div>
+        <div class="value">010100245</div>
+        <div class="muted" style="margin-top:4px;">Computadora portátil · Oficina 214</div>
+      </div>
+      <button class="btn navy">Ingresar código manual</button>
+    </div>
+    <div class="nav">
+      <div><div class="dot"></div>Inicio</div>
+      <div class="on"><div class="dot"></div>Escanear</div>
+      <div><div class="dot"></div>Cola</div>
+      <div><div class="dot"></div>Cierre</div>
+    </div>
+  </section>
+
+  <!-- 3 FICHA -->
+  <section class="phone hidden" id="s3">
+    <div class="status"><span>09:19</span><span>Sin red · cola 3</span></div>
+    <div class="top">
+      <small>FICHA DEL ACTIVO</small>
+      <h1>010100245</h1>
+      <p>Computadora portátil</p>
+    </div>
+    <div class="body">
+      <div class="card">
+        <span class="chip">Encontrado</span>
+        <div class="list" style="margin-top:8px;">
+          <div><span class="muted">Marca / modelo</span><b>Institucional</b></div>
+          <div><span class="muted">Serie</span><b>SN-88421</b></div>
+          <div><span class="muted">Oficina</span><b>Sistemas</b></div>
+          <div><span class="muted">Responsable</span><b>Funcionario asignado</b></div>
+          <div><span class="muted">Estado</span><b>Bueno</b></div>
+        </div>
+      </div>
+      <button class="btn gold" style="margin-bottom:8px;">Confirmar inventario</button>
+      <button class="btn ghost">Registrar diferencia</button>
+    </div>
+    <div class="nav">
+      <div><div class="dot"></div>Inicio</div>
+      <div class="on"><div class="dot"></div>Escanear</div>
+      <div><div class="dot"></div>Cola</div>
+      <div><div class="dot"></div>Cierre</div>
+    </div>
+  </section>
+
+  <!-- 4 INVENTARIO -->
+  <section class="phone hidden" id="s4">
+    <div class="status"><span>09:21</span><span>Sin red · cola 4</span></div>
+    <div class="top">
+      <small>ACTUALIZAR EN CAMPO</small>
+      <h1>Inventario</h1>
+      <p>010100245 · Oficina Central</p>
+    </div>
+    <div class="body">
+      <div class="field"><span>Oficina hallada</span><b>Gerencia de Sistemas</b></div>
+      <div class="field"><span>Funcionario</span><b>Custodio actual</b></div>
+      <div class="field"><span>Ubicación</span><b>Piso 2 · Ambiente 214</b></div>
+      <div class="field"><span>Estado</span><b>Bueno</b></div>
+      <div class="card">
+        <div class="label">Evidencia</div>
+        <div class="photo"></div>
+        <div class="muted" style="margin-top:6px;">Foto de la etiqueta y del bien</div>
+      </div>
+      <button class="btn gold">Guardar en el teléfono</button>
+    </div>
+  </section>
+
+  <!-- 5 ASIGNACION -->
+  <section class="phone hidden" id="s5">
+    <div class="status"><span>09:26</span><span>En línea</span></div>
+    <div class="top">
+      <small>ASIGNACIÓN</small>
+      <h1>Entrega de bienes</h1>
+      <p>Acta pendiente de conformidad</p>
+    </div>
+    <div class="body">
+      <div class="card">
+        <div class="row"><span class="muted">Origen</span><b>Almacén Central</b></div>
+        <div class="row" style="margin-top:8px;"><span class="muted">Destino</span><b>Oficina 214</b></div>
+        <div class="row" style="margin-top:8px;"><span class="muted">Bienes</span><b>3 activos</b></div>
+      </div>
+      <div class="card">
+        <div class="value">010100245</div>
+        <div class="muted">Computadora portátil</div>
+      </div>
+      <div class="card">
+        <div class="value">010100246</div>
+        <div class="muted">Monitor 24 pulgadas</div>
+      </div>
+      <div class="card">
+        <span class="chip warn">Pendiente de firma</span>
+        <div class="muted" style="margin-top:8px;">El custodio confirma la recepción en el celular.</div>
+      </div>
+      <button class="btn gold">Registrar conformidad</button>
+    </div>
+    <div class="nav">
+      <div><div class="dot"></div>Inicio</div>
+      <div><div class="dot"></div>Escanear</div>
+      <div class="on"><div class="dot"></div>Actas</div>
+      <div><div class="dot"></div>Cierre</div>
+    </div>
+  </section>
+
+  <script>
+    const n = (location.hash || "#1").replace("#", "");
+    const el = document.getElementById("s" + n) || document.getElementById("s1");
+    el.classList.remove("hidden");
+  </script>
+</body>
+</html>

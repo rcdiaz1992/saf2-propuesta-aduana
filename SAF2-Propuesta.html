@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Propuesta SAF 2.0 — Aduana Nacional</title>
+  <style>
+    :root {
+      --navy: #0b2e4a;
+      --navy-deep: #071f33;
+      --gold: #c4962c;
+      --gold-soft: #e8d596;
+      --ink: #1a2332;
+      --muted: #5c6b7a;
+      --line: #d5dee7;
+      --bg: #f5f7fa;
+      --white: #ffffff;
+      --teal: #1f6f8b;
+      --green: #1e7a46;
+      --red: #a33b32;
+      --amber: #b57612;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #0a1622; color: var(--ink); font-family: Calibri, "Segoe UI", Lato, sans-serif; }
+    .stage {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .deck {
+      width: min(1280px, 100vw - 32px);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      background: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .slide {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      background: var(--bg);
+    }
+    .slide.active { display: block; }
+    .slide.dark { background: var(--navy-deep); color: #fff; }
+    .goldbar { height: 8px; background: var(--gold); }
+    .head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 42px 18px;
+      min-height: 92px;
+    }
+    .kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { font-size: 30px; line-height: 1.15; margin-top: 6px; font-weight: 700; }
+    .body { padding: 22px 42px 52px; height: calc(100% - 100px); }
+    .foot {
+      position: absolute; left: 42px; right: 42px; bottom: 14px;
+      display: flex; justify-content: space-between;
+      color: var(--muted); font-size: 12px;
+      border-top: 1px solid var(--line); padding-top: 8px;
+    }
+    .slide.dark .foot { color: var(--gold-soft); border-top-color: #1e4a6b; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 16px 14px;
+    }
+    .card h3 { color: var(--navy); font-size: 18px; margin-bottom: 8px; }
+    .card p, .muted { color: var(--muted); font-size: 15px; line-height: 1.35; }
+    .accent { border-left: 5px solid var(--gold); }
+    .num { color: var(--gold); font-weight: 700; font-size: 22px; }
+    .cover { padding: 48px 64px; height: 100%; position: relative; }
+    .cover:before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--gold); }
+    .cover .brand { color: var(--gold); font-weight: 700; letter-spacing: .12em; font-size: 14px; }
+    .cover h1 { font-size: 56px; margin: 18px 0 16px; color: #fff; }
+    .cover .lead { color: #d5dee7; font-size: 22px; line-height: 1.4; max-width: 920px; }
+    .rule { width: 120px; height: 5px; background: var(--gold); margin: 28px 0 18px; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 12px; text-align: center; min-height: 210px; }
+    .bubble {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-weight: 700;
+    }
+    .banner { background: var(--navy); color: #fff; border-radius: 8px; padding: 18px 22px; margin-top: 16px; }
+    .banner strong { color: var(--gold); display: block; margin-bottom: 6px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: 100%; }
+    .colhead { color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 8px 8px 0 0; }
+    .colbody { background: #fff; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; padding: 16px 20px; }
+    .colbody li { margin: 0 0 10px 18px; font-size: 16px; }
+    .arch { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; gap: 0; }
+    .arrow { display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 24px; font-weight: 700; }
+    .phase { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 390px; }
+    .phase .ph { background: var(--navy); color: #fff; text-align: center; padding: 16px 10px; }
+    .phase .ph small { color: var(--gold); font-weight: 700; letter-spacing: .08em; }
+    .phase .ph h3 { color: #fff; font-size: 24px; margin-top: 4px; }
+    .phase .in { padding: 16px; }
+    .lbl { color: var(--gold); font-size: 12px; font-weight: 700; text-transform: uppercase; margin: 8px 0 6px; }
+    .rowline { display: grid; grid-template-columns: 220px 1fr; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .close-list { margin-top: 22px; }
+    .close-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; color: #fff; font-size: 20px; }
+    .close-item .bubble { background: var(--gold); color: var(--navy-deep); margin: 0; flex: 0 0 42px; }
+    .hint {
+      position: fixed; right: 18px; bottom: 12px; color: #9fb0c0; font-size: 12px;
+    }
+    @media print {
+      html, body { background: #fff; }
+      .stage { padding: 0; height: auto; display: block; }
+      .deck { width: 100%; box-shadow: none; aspect-ratio: auto; }
+      .slide { display: block; position: relative; height: 100vh; page-break-after: always; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="deck" id="deck">
+
+      <section class="slide dark active">
+        <div class="cover">
+          <div class="brand">ADUANA NACIONAL</div>
+          <p style="color:var(--gold-soft);margin-top:48px;font-weight:700;letter-spacing:.06em;">SISTEMA DE ACTIVOS FIJOS</p>
+          <h1>Propuesta SAF 2.0</h1>
+          <p class="lead">Modernización del sistema institucional y aplicación móvil para inventario, asignación y actualización de bienes a nivel nacional.</p>
+          <div class="rule"></div>
+          <p style="color:var(--gold-soft);font-size:16px;line-height:1.45;">Reemplazo gradual de Struts · Conservación de Oracle y códigos actuales<br>Captura en campo con código de barras y QR, sin Excel intermedio</p>
+          <p style="position:absolute;bottom:36px;color:#5c6b7a;">Diciembre 2026 · Documento de propuesta · Uso interno</p>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Contenido</div><h1>Agenda de la presentación</h1></div>
+        <div class="body grid-2">
+          <div class="card accent"><div class="num">01</div><h3>Situación actual</h3><p>Qué cubre el SAF y con qué tecnología opera.</p></div>
+          <div class="card accent"><div class="num">02</div><h3>Problema operativo</h3><p>Por qué el inventario y la asignación nacional son lentos.</p></div>
+          <div class="card accent"><div class="num">03</div><h3>Propuesta SAF 2.0</h3><p>Arquitectura, principios y flujo nuevo de captura.</p></div>
+          <div class="card accent"><div class="num">04</div><h3>Aplicación móvil</h3><p>Escaneo, inventario, asignación y trabajo sin red.</p></div>
+          <div class="card accent"><div class="num">05</div><h3>Plan de implementación</h3><p>Fases, roles, beneficios y riesgos.</p></div>
+          <div class="card accent"><div class="num">06</div><h3>Siguiente paso</h3><p>Qué se necesita para autorizar el arranque.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>2 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">01 · Situación actual</div><h1>El SAF cubre el ciclo patrimonial completo</h1></div>
+        <div class="body grid-3">
+          <div class="card"><h3>Activos</h3><p>Alta, modificación y consulta por rubro, oficina, funcionario y ubicación.</p></div>
+          <div class="card"><h3>Actas</h3><p>Entrega, devolución, transferencia y baja, con confirmación.</p></div>
+          <div class="card"><h3>Inventario</h3><p>Registro por código de barras y generación de actas.</p></div>
+          <div class="card"><h3>Revalúos</h3><p>Valores en bolivianos, dólares y UFV; vida útil.</p></div>
+          <div class="card"><h3>Depreciación</h3><p>Cálculo mensual y reportes oficiales.</p></div>
+          <div class="card"><h3>Administración</h3><p>Rubros, regionales, oficinas, funcionarios y secuencias.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>3 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">01 · Situación actual</div><h1>La capa de aplicación ya no acompaña la operación</h1></div>
+        <div class="body grid-3">
+          <div class="card"><h3>Struts 1.1</h3><p>Framework de presentación fuera de soporte. Pantallas JSP de escritorio.</p></div>
+          <div class="card"><h3>Oracle</h3><p>La lógica de negocio vive en el paquete pg_activos. Esa base se conserva.</p></div>
+          <div class="card"><h3>Sin API</h3><p>La web no expone servicios. Un celular no puede consultar ni registrar.</p></div>
+          <div class="card"><h3>Excel .xls</h3><p>La carga masiva exige un archivo legado de 12 y 13 columnas.</p></div>
+          <div class="card"><h3>Código de barras</h3><p>Se arma con rubro + regional + correlativo. Las etiquetas actuales valen.</p></div>
+          <div class="card"><h3>Sesión regional</h3><p>Tras el login se elige regional y financiador. El alcance es local.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>4 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">02 · Problema operativo</div><h1>Actualizar activos a nivel nacional exige un circuito frágil</h1></div>
+        <div class="body">
+          <div class="steps">
+            <div class="step"><div class="bubble">1</div><h3>Bajar</h3><p class="muted">Se preparan las tablas de inventario de la regional y el financiador.</p></div>
+            <div class="step"><div class="bubble">2</div><h3>Leer</h3><p class="muted">El equipo recorre oficinas con lector de códigos de barras o QR.</p></div>
+            <div class="step"><div class="bubble">3</div><h3>Armar Excel</h3><p class="muted">Se completa una planilla .xls con estructura rígida de dos hojas.</p></div>
+            <div class="step"><div class="bubble">4</div><h3>Subir</h3><p class="muted">La web carga el archivo. Si una fila falla, se corta el proceso.</p></div>
+            <div class="step"><div class="bubble">5</div><h3>Corregir</h3><p class="muted">Las diferencias y asignaciones se resuelven después, en escritorio.</p></div>
+          </div>
+          <div class="banner"><strong>Consecuencia</strong>El inventario nacional depende de hardware dedicado y de transcripción. La asignación no ocurre junto al bien. En fronteras y depósitos, sin red estable, el circuito se vuelve todavía más lento.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>5 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">03 · Propuesta</div><h1>Objetivo de SAF 2.0</h1></div>
+        <div class="body">
+          <div class="banner" style="margin-top:0;font-size:22px;line-height:1.4;">Que un funcionario de cualquier regional identifique un bien con el celular, confirme o actualice oficina, responsable, ubicación y estado, y deje constancia de la asignación, sin lector dedicado ni Excel intermedio.</div>
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="card"><h3>Captura en el lugar</h3><p>El dato nace junto al bien, no en una planilla posterior.</p></div>
+            <div class="card"><h3>Misma clave patrimonial</h3><p>Se leen las etiquetas actuales de código de barras y QR.</p></div>
+            <div class="card"><h3>Control de diferencias</h3><p>Un hallazgo en otra oficina no pisa el maestro sin confirmación.</p></div>
+            <div class="card"><h3>Continuidad contable</h3><p>Revalúos, depreciación y saldos siguen en Oracle.</p></div>
+          </div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>6 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">03 · Propuesta</div><h1>Principios para modernizar sin romper la operación</h1></div>
+        <div class="body grid-2">
+          <div class="card"><span class="num">01</span><h3>Envolver, no reescribir de golpe</h3><p>Oracle y pg_activos se mantienen. Un API nuevo expone consulta, inventario y actas.</p></div>
+          <div class="card"><span class="num">02</span><h3>Campo primero</h3><p>La primera entrega útil es la app de inventario y asignación, no el recambio total de pantallas.</p></div>
+          <div class="card"><span class="num">03</span><h3>Etiquetas vigentes</h3><p>El código actual sigue siendo la clave. El QR lleva ese mismo código.</p></div>
+          <div class="card"><span class="num">04</span><h3>Captura distinta de aprobación</h3><p>El inventariador registra. El encargado confirma diferencias y transferencias.</p></div>
+          <div class="card"><span class="num">05</span><h3>Sin red, con cola</h3><p>La campaña se descarga al teléfono. Cada lectura espera sincronización.</p></div>
+          <div class="card"><span class="num">06</span><h3>Contabilidad al final</h3><p>Revalúos y depreciación se migran cuando el cuadre paralelo esté comprobado.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>7 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">03 · Propuesta</div><h1>Del circuito Excel a la captura en campo</h1></div>
+        <div class="body cols">
+          <div>
+            <div class="colhead" style="background:#6b3a36;">Hoy</div>
+            <div class="colbody"><ol>
+              <li>Entrar a la web y elegir regional.</li>
+              <li>Ejecutar la bajada de tablas.</li>
+              <li>Leer códigos con pistola o lector USB.</li>
+              <li>Completar el Excel de dos hojas.</li>
+              <li>Subir el archivo y esperar validación.</li>
+              <li>Generar actas y corregir en escritorio.</li>
+            </ol></div>
+          </div>
+          <div>
+            <div class="colhead" style="background:#1e7a46;">Propuesto</div>
+            <div class="colbody"><ol>
+              <li>Abrir la app y descargar la campaña.</li>
+              <li>Escanear barras o QR con el celular.</li>
+              <li>Ver ficha, responsable y ubicación.</li>
+              <li>Confirmar, reasignar o marcar diferencia.</li>
+              <li>Trabajar sin red; sincronizar después.</li>
+              <li>El supervisor cierra y se generan actas.</li>
+            </ol></div>
+          </div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>8 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">03 · Propuesta</div><h1>Arquitectura: un API, dos canales, la misma base</h1></div>
+        <div class="body">
+          <div class="arch">
+            <div class="card" style="text-align:center;border-top:6px solid var(--teal);"><h3>App móvil</h3><p>Flutter<br>Android e iOS<br>SQLite offline</p></div>
+            <div class="arrow">→</div>
+            <div class="card" style="text-align:center;border-top:6px solid var(--teal);"><h3>Web de gestión</h3><p>React o Angular<br>Actas, cierres<br>y reportes</p></div>
+            <div class="arrow">→</div>
+            <div class="card" style="text-align:center;border-top:6px solid var(--navy);"><h3>API SAF 2.0</h3><p>Spring Boot 3<br>Permisos, auditoría<br>y reglas</p></div>
+            <div class="arrow">→</div>
+            <div class="card" style="text-align:center;border-top:6px solid var(--gold);"><h3>Oracle actual</h3><p>pg_activos<br>Maestros y<br>contabilidad</p></div>
+          </div>
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="card"><h3>Identidad</h3><p>Se reutiliza el servicio institucional de usuarios y los perfiles actuales.</p></div>
+            <div class="card"><h3>Etiquetas</h3><p>Código de barras vigente + QR con el mismo código patrimonial.</p></div>
+            <div class="card"><h3>Convivencia</h3><p>Struts sigue en paralelo hasta apagar cada módulo migrado.</p></div>
+            <div class="card"><h3>Evidencia</h3><p>Tablas nuevas para campañas, fotos, cola de campo y bitácora.</p></div>
+          </div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>9 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">04 · Aplicación móvil</div><h1>Pantallas para el trabajo de campo</h1></div>
+        <div class="body grid-4">
+          <div class="card"><h3>1. Acceso</h3><p>Usuario institucional, regional y campaña.</p></div>
+          <div class="card"><h3>2. Escáner</h3><p>Cámara, QR, código de barras o tipeo.</p></div>
+          <div class="card"><h3>3. Ficha</h3><p>Descripción, serie, responsable y estado.</p></div>
+          <div class="card"><h3>4. Inventario</h3><p>Confirmar hallazgo o registrar diferencia.</p></div>
+          <div class="card"><h3>5. Asignación</h3><p>Entregar o transferir uno o varios bienes.</p></div>
+          <div class="card"><h3>6. Sincronizar</h3><p>Subir cola y bajar novedades.</p></div>
+          <div class="card"><h3>7. Cierre</h3><p>Encontrados, faltantes y reasignados.</p></div>
+          <div class="card"><h3>8. Consulta</h3><p>Bienes a cargo del funcionario.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>10 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">04 · Aplicación móvil</div><h1>Reglas de captura, evidencia y diferencias</h1></div>
+        <div class="body grid-3">
+          <div class="card accent"><h3>Lectura dual</h3><p>Barras y QR identifican el mismo bien. Si la etiqueta está dañada, se tipea el código.</p></div>
+          <div class="card accent"><h3>Lector opcional</h3><p>La cámara es el medio principal. Un lector Bluetooth puede usarse, pero no es requisito.</p></div>
+          <div class="card accent"><h3>Foto y hora</h3><p>Cada lectura guarda usuario, dispositivo, hora y foto del bien o de la etiqueta.</p></div>
+          <div class="card accent"><h3>Sin red</h3><p>Fronteras y depósitos trabajan con la campaña descargada. La cola sube al recuperar señal.</p></div>
+          <div class="card accent"><h3>Diferencia visible</h3><p>Si el bien aparece en otra oficina, queda pendiente. No se actualiza el maestro en silencio.</p></div>
+          <div class="card accent"><h3>Cierre regional</h3><p>El encargado revisa faltantes, reasignaciones y bienes sin etiqueta antes de generar actas.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>11 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">05 · Alcance</div><h1>Qué se conserva, qué se reemplaza y en qué orden</h1></div>
+        <div class="body">
+          <div class="rowline"><strong><span class="dot" style="background:var(--green)"></span>Conservar</strong><span class="muted">Oracle, pg_activos, códigos impresos, catálogos, depreciación y revalúo.</span></div>
+          <div class="rowline"><strong><span class="dot" style="background:var(--teal)"></span>Envolver</strong><span class="muted">Inventario, documentos y consulta de activos detrás del API.</span></div>
+          <div class="rowline"><strong><span class="dot" style="background:var(--amber)"></span>Reemplazar primero</strong><span class="muted">Subir/Bajar Excel, inventario unitario y asignación en campo.</span></div>
+          <div class="rowline"><strong><span class="dot" style="background:var(--navy)"></span>Reemplazar después</strong><span class="muted">Pantallas de activos, actas, catálogos y reportes de escritorio.</span></div>
+          <div class="rowline"><strong><span class="dot" style="background:var(--navy)"></span>Migrar al final</strong><span class="muted">Revalúos, mejoras, depreciación y cierres contables.</span></div>
+          <div class="rowline"><strong><span class="dot" style="background:var(--red)"></span>Retirar</strong><span class="muted">Dependencia del .xls legado y captura de un bien por pantalla.</span></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>12 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">05 · Plan</div><h1>Cuatro fases, cada una con un resultado usable</h1></div>
+        <div class="body grid-4">
+          <div class="phase"><div class="ph"><small>FASE 0</small><h3>Base</h3></div><div class="in"><div class="lbl">Entrega</div><p class="muted">API de consulta, autenticación y maestros. Ambiente de prueba.</p><div class="lbl">Resultado</div><p class="muted">El celular ya lee un activo por código.</p></div></div>
+          <div class="phase"><div class="ph"><small>FASE 1</small><h3>Campo</h3></div><div class="in"><div class="lbl">Entrega</div><p class="muted">App de inventario y asignación offline. Tablero de campaña.</p><div class="lbl">Resultado</div><p class="muted">Se deja de depender del lector y del Excel.</p></div></div>
+          <div class="phase"><div class="ph"><small>FASE 2</small><h3>Web</h3></div><div class="in"><div class="lbl">Entrega</div><p class="muted">Activos, actas y catálogos en la aplicación nueva.</p><div class="lbl">Resultado</div><p class="muted">El trabajo de escritorio deja Struts.</p></div></div>
+          <div class="phase"><div class="ph"><small>FASE 3</small><h3>Contable</h3></div><div class="in"><div class="lbl">Entrega</div><p class="muted">Revalúos, depreciación, reportes oficiales y apagado de Struts.</p><div class="lbl">Resultado</div><p class="muted">Un solo sistema, la misma base Oracle.</p></div></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>13 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">05 · Plan</div><h1>Roles y beneficios esperados</h1></div>
+        <div class="body grid-2">
+          <div>
+            <h3 style="color:var(--navy);margin-bottom:10px;">Roles</h3>
+            <div class="card" style="margin-bottom:8px;"><strong>Nacional</strong><p>Campañas, cierres, reportes y parámetros.</p></div>
+            <div class="card" style="margin-bottom:8px;"><strong>Regional</strong><p>Actas, diferencias y catálogos de su regional.</p></div>
+            <div class="card" style="margin-bottom:8px;"><strong>Inventariador</strong><p>Escaneo, confirmación, fotos y cola.</p></div>
+            <div class="card" style="margin-bottom:8px;"><strong>Custodio</strong><p>Conformidad de entrega o devolución.</p></div>
+            <div class="card"><strong>Contabilidad</strong><p>Revalúos, depreciación y reportes.</p></div>
+          </div>
+          <div>
+            <h3 style="color:var(--navy);margin-bottom:10px;">Beneficios</h3>
+            <div class="card accent" style="margin-bottom:8px;"><strong>Menos transcripción</strong><p>El código leído entra directo a la campaña.</p></div>
+            <div class="card accent" style="margin-bottom:8px;"><strong>Más cobertura</strong><p>Cualquier regional inventaría con un celular institucional.</p></div>
+            <div class="card accent" style="margin-bottom:8px;"><strong>Trazabilidad</strong><p>Queda quién leyó, cuándo, dónde y con qué evidencia.</p></div>
+            <div class="card accent" style="margin-bottom:8px;"><strong>Asignación oportuna</strong><p>La entrega se registra junto al bien.</p></div>
+            <div class="card accent"><strong>Continuidad</strong><p>Los saldos contables no se reescriben al inicio.</p></div>
+          </div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>14 / 16</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">05 · Plan</div><h1>Riesgos y cuidados de implementación</h1></div>
+        <div class="body grid-2">
+          <div class="card"><h3>Saldos contables</h3><p>Reescribir depreciación y revalúo al inicio pone en riesgo los saldos. Esos módulos siguen en Oracle hasta el cuadre paralelo.</p></div>
+          <div class="card"><h3>Etiquetas antiguas</h3><p>Cualquier QR nuevo convive con el código de barras actual. No se obliga a reetiquetar todo el país de una vez.</p></div>
+          <div class="card"><h3>Actualización silenciosa</h3><p>Una diferencia de inventario no modifica el maestro sin confirmación del encargado regional.</p></div>
+          <div class="card"><h3>Distribución de la app</h3><p>La aplicación se entrega por canal interno. No conviene publicarla abierta si maneja inventario institucional.</p></div>
+          <div class="card"><h3>Conectividad</h3><p>El diseño offline no es un extra: es condición de operación en fronteras y depósitos.</p></div>
+          <div class="card"><h3>Adopción</h3><p>Hace falta un piloto en una regional antes del barrido nacional, con capacitación corta de inventariadores.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Sistema de Activos Fijos · Propuesta SAF 2.0</span><span>15 / 16</span></div>
+      </section>
+
+      <section class="slide dark">
+        <div class="cover">
+          <div class="brand">06 · SIGUIENTE PASO</div>
+          <h1 style="font-size:40px;margin-top:18px;">Autorizar el arranque de campo</h1>
+          <div class="close-list">
+            <div class="close-item"><div class="bubble">1</div><div>Validar con patrimonio quién cierra la campaña y qué diferencias se aceptan.</div></div>
+            <div class="close-item"><div class="bubble">2</div><div>Definir la regional piloto y los teléfonos o dispositivos institucionales.</div></div>
+            <div class="close-item"><div class="bubble">3</div><div>Construir el API de consulta y el prototipo de escaneo de un activo.</div></div>
+            <div class="close-item"><div class="bubble">4</div><div>Ejecutar fase 0 y fase 1, y medir tiempo de inventario frente al circuito Excel.</div></div>
+          </div>
+          <p style="color:var(--gold-soft);font-size:18px;margin-top:18px;line-height:1.4;">SAF 2.0 no empieza por apagar el sistema actual.<br>Empieza por devolver el inventario nacional al lugar donde están los bienes.</p>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Propuesta SAF 2.0 · Diciembre 2026</span><span>16 / 16</span></div>
+      </section>
+
+    </div>
+  </div>
+  <div class="hint">Flechas o clic para avanzar · F pantalla completa</div>
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    let i = 0;
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+      history.replaceState(null, "", "#" + (i + 1));
+    }
+    document.addEventListener("keydown", (e) => {
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+      if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(slides.length - 1);
+      if (e.key.toLowerCase() === "f") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+    document.getElementById("deck").addEventListener("click", (e) => {
+      const x = e.clientX / window.innerWidth;
+      show(x < 0.25 ? i - 1 : i + 1);
+    });
+    const hash = parseInt(location.hash.replace("#", ""), 10);
+    if (hash) show(hash - 1);
+  </script>
+</body>
+</html>

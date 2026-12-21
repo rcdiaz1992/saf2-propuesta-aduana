@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAF 2.0 · Aduana Nacional · Sistema actual y nueva base de datos</title>
+  <style>
+    :root {
+      --navy:#0b2e4a; --deep:#071f33; --gold:#c4962c; --soft:#e8d596;
+      --ink:#1a2332; --muted:#5c6b7a; --line:#d5dee7; --bg:#f5f7fa; --white:#fff;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { height:100%; background:#0a1622; font-family:Calibri,"Segoe UI",sans-serif; color:var(--ink); }
+    .stage { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 12px 8px; gap:10px; }
+    .deck { width:min(1280px, calc(100vw - 24px)); aspect-ratio:16/9; position:relative; background:var(--bg); overflow:hidden; }
+    .slide { display:none; position:absolute; inset:0; background:var(--bg); }
+    .slide.active { display:block; }
+    .slide.dark { background:var(--deep); color:#fff; }
+    .goldbar { height:8px; background:var(--gold); }
+    .head { background:var(--navy); color:#fff; padding:14px 36px 16px; }
+    .kicker { color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:28px; margin-top:5px; line-height:1.15; }
+    .body { padding:18px 36px 46px; height:calc(100% - 92px); }
+    .foot { position:absolute; left:36px; right:36px; bottom:12px; display:flex; justify-content:space-between; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:7px; }
+    .slide.dark .foot { color:var(--soft); border-color:#1e4a6b; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+    .card h3 { color:var(--navy); font-size:17px; margin-bottom:6px; }
+    .card p, .muted { color:var(--muted); font-size:14px; line-height:1.35; }
+    .banner { background:var(--navy); color:#fff; border-radius:10px; padding:12px 16px; margin-top:12px; font-size:15px; line-height:1.4; }
+    .banner b { color:var(--gold); }
+    table { width:100%; border-collapse:collapse; background:#fff; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--navy); color:#fff; font-weight:700; }
+    td.k { color:var(--navy); font-weight:700; width:28%; }
+    .phones { display:flex; justify-content:center; gap:12px; }
+    .phones figure { text-align:center; }
+    .phones img { height:360px; border:4px solid var(--navy); border-radius:16px; background:#fff; }
+    .phones figcaption { margin-top:6px; color:var(--navy); font-weight:700; font-size:13px; }
+    .cover { padding:46px 60px; height:100%; position:relative; }
+    .cover:before { content:""; position:absolute; left:0; top:0; bottom:0; width:12px; background:var(--gold); }
+    .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; min-height:118px; }
+    .box h3 { color:var(--navy); font-size:15px; margin-bottom:6px; }
+    .box p { color:var(--muted); font-size:13px; line-height:1.35; }
+    .nav {
+      width:min(1280px, calc(100vw - 24px));
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .nav button {
+      background:var(--gold); color:var(--navy); border:0; border-radius:8px;
+      padding:10px 18px; font-size:16px; font-weight:700; cursor:pointer;
+    }
+    .nav button:disabled { opacity:.4; cursor:default; }
+    .nav .meta { color:#d5dee7; font-size:14px; }
+    .pill { display:inline-block; background:#eef3f7; color:var(--navy); border-radius:999px; padding:3px 8px; font-size:12px; font-weight:700; margin:0 4px 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="deck" id="deck">
+
+      <section class="slide dark active">
+        <div class="cover">
+          <div style="color:var(--gold);font-weight:700;letter-spacing:.12em;">ADUANA NACIONAL</div>
+          <p style="color:var(--soft);margin-top:48px;font-weight:700;">SISTEMA DE ACTIVOS FIJOS · SAF 4.7</p>
+          <h1 style="font-size:44px;color:#fff;margin:12px 0 16px;line-height:1.1;">Del sistema actual<br>a una base preparada para el celular</h1>
+          <p style="color:#d5dee7;font-size:20px;max-width:860px;">Se conserva Oracle y el ciclo patrimonial. Se ordena el modelo de datos para inventario, asignación y trazabilidad a nivel nacional.</p>
+          <p style="position:absolute;bottom:34px;color:#5c6b7a;">Diciembre 2026 · Uso interno · Use Siguiente para avanzar</p>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Sistema actual</div><h1>El SAF ya cubre el ciclo de vida del bien</h1></div>
+        <div class="body">
+          <div class="grid3">
+            <div class="card"><h3>Activos</h3><p>Alta con código de barras: rubro + regional + correlativo. Oficina, funcionario, ubicación, serie, marca y valores.</p></div>
+            <div class="card"><h3>Actas</h3><p>Entrega, devolución, transferencia y baja. Al confirmar, se actualiza el custodio del bien.</p></div>
+            <div class="card"><h3>Inventario</h3><p>Registro por código de barras. A nivel nacional se baja la regional, se lee y se sube un Excel.</p></div>
+            <div class="card"><h3>Revalúos y mejoras</h3><p>Historial de valor en bolivianos, dólares y UFV, con vida útil.</p></div>
+            <div class="card"><h3>Depreciación</h3><p>Cálculo mensual y reportes oficiales sobre la misma base Oracle.</p></div>
+            <div class="card"><h3>Administración</h3><p>Rubros, regionales, oficinas, funcionarios, ubicaciones, financiadores y secuencias.</p></div>
+          </div>
+          <div class="banner">Tecnología vigente: <b>Struts 1.1 + JSP + paquete Oracle pg_activos</b>. El login pide regional y financiador. No hay API para un celular.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>2 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Base de datos actual</div><h1>El maestro del bien concentra identidad, valor y custodia</h1></div>
+        <div class="body">
+          <table>
+            <thead><tr><th>Bloque actual</th><th>Qué guarda</th><th>Cómo se usa hoy</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Activo</td><td>Clave rubro + regional + código. Oficina, funcionario, ubicación, estado, valores y etiqueta.</td><td>La ficha se consulta y se modifica desde la web.</td></tr>
+              <tr><td class="k">Código de barras</td><td>Se arma al alta. La secuencia vive por rubro y regional.</td><td>Es la llave del inventario y de las etiquetas impresas.</td></tr>
+              <tr><td class="k">Documentos y detalle</td><td>Acta, origen, destino y bienes incluidos.</td><td>La asignación formal ocurre al confirmar el acta.</td></tr>
+              <tr><td class="k">Inventario</td><td>Código, fecha, oficina, funcionario, ubicación, estado.</td><td>Se carga uno a uno o desde el Excel de dos hojas.</td></tr>
+              <tr><td class="k">Revalúo / mejora</td><td>Historial de valor y vida útil del mismo bien.</td><td>Alimenta depreciación y reportes.</td></tr>
+              <tr><td class="k">Catálogos</td><td>Regionales, oficinas, funcionarios, ubicaciones, rubros, grupos.</td><td>Sostienen combos y permisos por regional.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="foot"><span>Fuente: pantallas y procedimientos pg_activos del SAF actual</span><span>3 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Límite del modelo actual</div><h1>La base sirve al escritorio, no a la captura nacional</h1></div>
+        <div class="body grid2">
+          <div class="card"><h3>Custodia pegada al maestro</h3><p>Oficina, funcionario y ubicación viven en la misma ficha del activo. Un cambio de campo puede pisar el dato oficial sin una lectura pendiente de revisión.</p></div>
+          <div class="card"><h3>Inventario como tabla de carga</h3><p>El Excel entra por procedimientos de subida. Si una fila falla, se corta el lote. No queda una campaña con avance, fotos ni cola.</p></div>
+          <div class="card"><h3>Sin identidad técnica única</h3><p>La llave es compuesta. El código de barras se deriva. El celular necesita una búsqueda directa, única e indexada.</p></div>
+          <div class="card"><h3>Sin evidencia ni sincronización</h3><p>No hay tablas para dispositivo, lectura, foto, diferencia ni lote de sincronización. Por eso hoy se depende del lector y de la planilla.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>4 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Aplicación móvil</div><h1>La captura nueva se apoya en el código que ya está impreso</h1></div>
+        <div class="body">
+          <div class="phones">
+            <figure><img src="pantallas/pantalla-1.png" alt="Acceso"><figcaption>Acceso</figcaption></figure>
+            <figure><img src="pantallas/pantalla-2.png" alt="Escanear"><figcaption>Escanear</figcaption></figure>
+            <figure><img src="pantallas/pantalla-3.png" alt="Ficha"><figcaption>Ficha</figcaption></figure>
+            <figure><img src="pantallas/pantalla-4.png" alt="Inventario"><figcaption>Inventario</figcaption></figure>
+            <figure><img src="pantallas/pantalla-5.png" alt="Asignación"><figcaption>Asignación</figcaption></figure>
+          </div>
+        </div>
+        <div class="foot"><span>Pantallas ilustrativas · datos de ejemplo</span><span>5 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Nueva arquitectura</div><h1>Oracle se mantiene. Se separan maestro, campo y contabilidad</h1></div>
+        <div class="body">
+          <div class="flow">
+            <div class="box"><h3>1. Catálogos</h3><p>Se reutilizan regionales, oficinas, funcionarios, ubicaciones, rubros y financiadores.</p></div>
+            <div class="box"><h3>2. Maestro del bien</h3><p>Identidad única, código de barras y datos patrimoniales. No se reescribe la historia contable.</p></div>
+            <div class="box"><h3>3. Custodia vigente</h3><p>Oficina, funcionario, ubicación y estado actuales, separados de la ficha histórica.</p></div>
+            <div class="box"><h3>4. Campo y evidencia</h3><p>Campaña, lectura, foto, diferencia y sincronización del celular.</p></div>
+          </div>
+          <div class="banner" style="margin-top:14px;">La depreciación y los revalúos siguen leyendo el maestro y su historial. La app escribe primero en tablas de campo. El encargado confirma y recién entonces se actualiza la custodia.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>6 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Modelo de datos propuesto</div><h1>Tablas nuevas, sin romper las actuales</h1></div>
+        <div class="body">
+          <table>
+            <thead><tr><th>Tabla nueva</th><th>Para qué sirve</th><th>Relación con el SAF actual</th></tr></thead>
+            <tbody>
+              <tr><td class="k">saf_bien</td><td>Id interno, código de barras único, rubro, regional, correlativo, serie.</td><td>Se alimenta del activo actual. El código impreso no cambia.</td></tr>
+              <tr><td class="k">saf_custodia</td><td>Oficina, funcionario, ubicación, financiador, proyecto y estado vigentes.</td><td>Sustituye el dato operativo que hoy está mezclado en la ficha.</td></tr>
+              <tr><td class="k">saf_movimiento</td><td>Libro de altas, asignaciones, transferencias, bajas e inventarios confirmados.</td><td>Complementa las actas actuales con una bitácora única.</td></tr>
+              <tr><td class="k">inv_campania</td><td>Campaña nacional o regional, fechas, alcance y estado de cierre.</td><td>Reemplaza el circuito bajar / Excel / subir.</td></tr>
+              <tr><td class="k">inv_lectura</td><td>Cada escaneo: código, usuario, hora, oficina hallada, estado, dispositivo.</td><td>Equivale a una fila del inventario, pero nace en el celular.</td></tr>
+              <tr><td class="k">inv_diferencia</td><td>Faltante, sobrante, otra oficina, sin etiqueta. Queda pendiente.</td><td>Evita actualizar el maestro sin revisión.</td></tr>
+              <tr><td class="k">inv_evidencia</td><td>Foto del bien o de la etiqueta, ligada a la lectura.</td><td>Hoy no existe en la base.</td></tr>
+              <tr><td class="k">app_sync</td><td>Lote enviado por el teléfono, con identificador único e idempotente.</td><td>Permite trabajar sin red y reintentar sin duplicar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="foot"><span>Los nombres son de diseño; se ajustan al esquema Oracle institucional</span><span>7 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Convivencia</div><h1>El sistema actual sigue operando mientras entra el nuevo modelo</h1></div>
+        <div class="body">
+          <div class="grid3">
+            <div class="card"><h3>Hoy</h3><p>Struts llama a pg_activos. Inventario por Excel. Actas en escritorio. Revalúos y depreciación en Oracle.</p></div>
+            <div class="card"><h3>Transición</h3><p>Un API lee el activo por código de barras. La app graba lecturas. Vistas Oracle muestran el maestro actual a la app.</p></div>
+            <div class="card"><h3>Después</h3><p>La custodia confirmada actualiza el SAF. Las actas pueden nacer desde la campaña. Struts se apaga por módulo.</p></div>
+          </div>
+          <div class="banner">
+            <span class="pill">Código de barras vigente</span>
+            <span class="pill">Misma regional y financiador</span>
+            <span class="pill">Mismos catálogos</span>
+            <span class="pill">Misma depreciación</span>
+            <span class="pill">Sin reetiquetar el país</span>
+          </div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>8 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Ventajas de lo nuevo</div><h1>Qué gana Aduana con esta base y esta captura</h1></div>
+        <div class="body grid2">
+          <div class="card"><h3>Búsqueda inmediata</h3><p>El código de barras queda único e indexado. El celular abre la ficha sin recorrer la clave compuesta a mano.</p></div>
+          <div class="card"><h3>Inventario sin Excel</h3><p>Cada lectura queda en la campaña. El avance se ve por regional, oficina y funcionario.</p></div>
+          <div class="card"><h3>Custodia con historia</h3><p>Se sabe quién tenía el bien, desde cuándo y con qué acta. El maestro deja de ser el único rastro.</p></div>
+          <div class="card"><h3>Diferencias controladas</h3><p>Un hallazgo en otra oficina no pisa el sistema. Queda pendiente hasta que el encargado confirme.</p></div>
+          <div class="card"><h3>Trabajo sin red</h3><p>Fronteras y depósitos guardan la cola en el teléfono. Al sincronizar no se duplican lecturas.</p></div>
+          <div class="card"><h3>Contabilidad protegida</h3><p>Revalúos y depreciación no se reescriben. Siguen sobre Oracle, con cuadre antes de cualquier cambio.</p></div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>9 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Comparación</div><h1>Sistema actual frente a la propuesta</h1></div>
+        <div class="body">
+          <table>
+            <thead><tr><th>Tema</th><th>Hoy</th><th>Propuesta</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Identificar el bien</td><td>Lector o tipeo en la web</td><td>Cámara, QR, barras o tipeo en el celular</td></tr>
+              <tr><td class="k">Inventario nacional</td><td>Bajar, Excel y subir</td><td>Campaña, lectura y cierre</td></tr>
+              <tr><td class="k">Asignación</td><td>Acta en escritorio</td><td>Acta en campo, con conformidad</td></tr>
+              <tr><td class="k">Dato de custodia</td><td>Dentro de la ficha del activo</td><td>Tabla vigente + historial de movimientos</td></tr>
+              <tr><td class="k">Evidencia</td><td>No queda en la base</td><td>Foto, usuario, hora y dispositivo</td></tr>
+              <tr><td class="k">Sin red</td><td>No está previsto</td><td>Cola local y sincronización</td></tr>
+              <tr><td class="k">Contabilidad</td><td>Oracle y pg_activos</td><td>Se conserva y se consulta</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>10 / 12</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Camino</div><h1>Tres pasos, empezando por la base y el piloto</h1></div>
+        <div class="body">
+          <div class="grid3">
+            <div class="card"><h3>1. Base y consulta</h3><p>Crear saf_bien, índice único del código y API de ficha. El celular ya identifica un activo real.</p></div>
+            <div class="card"><h3>2. Piloto de campo</h3><p>Campaña, lecturas, fotos y diferencias en una regional. Se mide contra el circuito Excel.</p></div>
+            <div class="card"><h3>3. Nacional</h3><p>Se replica a las demás regionales. Recién después se modernizan pantallas web y se apaga Struts.</p></div>
+          </div>
+          <div class="banner">Primero se ordena el dato. Después se cambia la pantalla. La depreciación se toca al final.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>11 / 12</span></div>
+      </section>
+
+      <section class="slide dark">
+        <div class="cover">
+          <div style="color:var(--gold);font-weight:700;letter-spacing:.1em;">SIGUIENTE PASO</div>
+          <h1 style="color:#fff;font-size:36px;margin:14px 0 20px;">Autorizar base nueva y piloto</h1>
+          <p style="font-size:20px;margin:10px 0;">1. Validar con patrimonio el cierre de campaña y las diferencias.</p>
+          <p style="font-size:20px;margin:10px 0;">2. Definir regional piloto y celulares institucionales.</p>
+          <p style="font-size:20px;margin:10px 0;">3. Crear el índice único del código de barras y la consulta de ficha.</p>
+          <p style="font-size:20px;margin:10px 0;">4. Probar inventario y asignación en campo, con y sin red.</p>
+          <p style="color:var(--soft);font-size:20px;margin-top:26px;">Se conserva el SAF actual. Se mejora la base para que el inventario nacional nazca junto al bien.</p>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos · Diciembre 2026</span><span>12 / 12</span></div>
+      </section>
+
+    </div>
+
+    <div class="nav">
+      <button type="button" id="prev">Anterior</button>
+      <div class="meta" id="meta">1 / 12</div>
+      <button type="button" id="next">Siguiente</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const meta = document.getElementById("meta");
+    let i = 0;
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+      meta.textContent = (i + 1) + " / " + slides.length;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      next.textContent = i === slides.length - 1 ? "Fin" : "Siguiente";
+      history.replaceState(null, "", "#" + (i + 1));
+    }
+    prev.addEventListener("click", () => show(i - 1));
+    next.addEventListener("click", () => show(i + 1));
+    document.addEventListener("keydown", (e) => {
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+      if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(slides.length - 1);
+    });
+    const hash = parseInt(location.hash.replace("#", ""), 10);
+    show(hash ? hash - 1 : 0);
+  </script>
+</body>
+</html>
