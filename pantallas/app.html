@@ -10,16 +10,19 @@
     body { min-height:100vh; font-family:"Segoe UI",Calibri,sans-serif; background:var(--bg); color:var(--ink); display:flex; align-items:center; justify-content:center; gap:28px; padding:24px; }
     .phone { width:320px; height:640px; background:#0f1720; border-radius:32px; padding:14px; box-shadow:0 18px 40px rgba(7,31,51,.25); }
     .screen { height:100%; background:#f7fafc; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; }
-    .bar { background:var(--navy); color:#fff; padding:14px 16px 12px; }
+    .bar { background:var(--navy); color:#fff; padding:12px 16px 10px; }
     .bar small { color:var(--gold); font-weight:700; letter-spacing:.08em; }
-    .bar b { display:block; margin-top:4px; font-size:18px; }
-    .body { padding:14px; flex:1; overflow:auto; }
-    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:8px; }
-    .card span { color:var(--muted); font-size:12px; }
-    .card b { display:block; color:var(--navy); margin-top:3px; }
-    .token { margin-top:8px; background:#fff8e8; border:1px solid #e2c98a; border-radius:12px; padding:12px; text-align:center; }
-    .token strong { display:block; font-size:30px; letter-spacing:.16em; color:var(--navy); margin:6px 0; }
-    .btn { display:block; width:100%; margin-top:8px; background:var(--gold); color:var(--navy); border:0; border-radius:10px; padding:11px; font-weight:700; font-size:14px; }
+    .bar b { display:block; margin-top:3px; font-size:17px; }
+    .body { padding:10px 12px; flex:1; overflow:auto; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 9px; margin-bottom:6px; }
+    .card span { color:var(--muted); font-size:11px; }
+    .card b { display:block; color:var(--navy); margin-top:2px; font-size:13px; }
+    .token { margin-top:4px; background:#fff8e8; border:1px solid #e2c98a; border-radius:10px; padding:8px; text-align:center; }
+    .token span { display:block; color:var(--muted); font-size:11px; }
+    .token strong { display:block; font-size:26px; letter-spacing:.14em; color:var(--navy); margin:4px 0; }
+    .btn { display:block; width:100%; margin-top:7px; background:var(--gold); color:var(--navy); border:0; border-radius:10px; padding:10px; font-weight:700; font-size:13px; }
+    .btn.sec { background:#fff; border:1px solid var(--line); }
+    .btn:disabled { opacity:.45; }
     .nav { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); background:#fff; }
     .nav button { border:0; background:#fff; padding:10px 4px; font-size:11px; color:var(--muted); }
     .nav button.on { color:var(--navy); font-weight:700; }
@@ -30,6 +33,7 @@
     .side p { color:var(--muted); line-height:1.45; margin-bottom:10px; }
     .side li { margin:6px 0 6px 18px; }
     .side a { color:var(--navy); }
+    .ok { color:#1e7a46; font-weight:700; }
   </style>
 </head>
 <body>
@@ -42,36 +46,63 @@
           <div class="card"><span>Bien</span><b>Computadora portátil</b></div>
           <div class="card"><span>Custodia</span><b>Sistemas · Responsable de unidad</b></div>
           <div class="card"><span>Última acta</span><b>U-019 · firmada</b></div>
-          <button class="btn" type="button" data-go="acta">Generar transferencia</button>
+          <div class="token">
+            <span>Token de confirmación de firma</span>
+            <strong class="token-code">000 000</strong>
+            <span class="token-time">Válido 60 segundos · un solo uso</span>
+          </div>
+          <button class="btn" type="button" data-save="transferencia">Confirmar transferencia</button>
         </div>
         <div class="view" id="acta">
           <div class="card"><span>Acta</span><b>T-044 · Transferencia</b></div>
           <div class="card"><span>Origen</span><b>Activos Fijos</b></div>
           <div class="card"><span>Destino</span><b>Sistemas</b></div>
           <div class="card"><span>Bienes</span><b>100109858 · Portátil</b></div>
-          <button class="btn" type="button" data-go="firma">Enviar a firma</button>
+          <div class="token">
+            <span>Token de confirmación de firma</span>
+            <strong class="token-code">000 000</strong>
+            <span class="token-time">Válido 60 segundos · un solo uso</span>
+          </div>
+          <button class="btn" type="button" data-save="envio">Confirmar y enviar a firma</button>
         </div>
         <div class="view" id="traspaso">
           <div class="card"><span>Traspaso</span><b>U-019 · entre unidades</b></div>
           <div class="card"><span>De</span><b>Activos Fijos</b></div>
           <div class="card"><span>A</span><b>Sistemas</b></div>
           <div class="card"><span>Lote</span><b>2 bienes seleccionados</b></div>
-          <button class="btn" type="button" data-go="firma">Generar acta de traspaso</button>
+          <div class="token">
+            <span>Token de confirmación de firma</span>
+            <strong class="token-code">000 000</strong>
+            <span class="token-time">Válido 60 segundos · un solo uso</span>
+          </div>
+          <button class="btn" type="button" data-save="traspaso">Confirmar acta de traspaso</button>
         </div>
         <div class="view" id="reporte">
           <div class="card"><span>Usuario</span><b>Responsable de Sistemas</b></div>
           <div class="card"><span>100109858</span><b>Portátil · acta U-019 firmada</b></div>
           <div class="card"><span>100109401</span><b>Monitor · acta E-011 firmada</b></div>
-          <button class="btn" type="button">Ver reporte del usuario</button>
+          <div class="token">
+            <span>Token de confirmación de firma</span>
+            <strong class="token-code">000 000</strong>
+            <span class="token-time">Válido 60 segundos · un solo uso</span>
+          </div>
+          <button class="btn" type="button" data-save="reporte">Confirmar reporte firmado</button>
         </div>
         <div class="view" id="firma">
-          <div class="card"><span>Acta</span><b>T-044 · espera su firma</b></div>
+          <div class="card"><span>Acta</span><b id="firma-acta">T-044 · espera su firma</b></div>
+          <div class="card"><span>Operación</span><b>La firma se confirma con este token</b></div>
           <div class="token">
-            <span>Token de esta firma</span>
-            <strong>483 921</strong>
-            <span>Válido 60 segundos · un solo uso</span>
+            <span>Token de confirmación de firma</span>
+            <strong class="token-code">000 000</strong>
+            <span class="token-time">Válido 60 segundos · un solo uso</span>
           </div>
-          <button class="btn" type="button">Firmar y guardar</button>
+          <button class="btn" type="button" data-save="firma">Confirmar firma</button>
+        </div>
+        <div class="view" id="listo">
+          <div class="card"><span>Resultado</span><b class="ok">Operación confirmada</b></div>
+          <div class="card"><span>Operación</span><b id="listo-op">Confirmar firma</b></div>
+          <div class="card"><span>Token usado</span><b id="listo-token">000 000</b></div>
+          <button class="btn" type="button" data-go="buscar">Volver a buscar</button>
         </div>
       </div>
       <div class="nav">
@@ -83,26 +114,121 @@
     </div>
   </div>
   <div class="side">
-    <h1>La app también mueve y firma</h1>
-    <p>Además de buscar el bien junto a la etiqueta, el celular genera el acta, traspasa de una unidad a otra, muestra los activos de un usuario y pide la firma.</p>
+    <h1>Cada pantalla confirma con token</h1>
+    <p>Buscar, generar el acta, traspasar, reportar y firmar muestran el token de confirmación de la operación de firma. El token es de un solo uso y vale 60 segundos.</p>
     <ul>
       <li>Buscar por código de barras o QR.</li>
-      <li>Generar acta de transferencia.</li>
-      <li>Traspasar bienes entre unidades.</li>
-      <li>Reporte de activos por usuario.</li>
-      <li>Firmar el acta con token de un solo uso.</li>
+      <li>Generar acta de transferencia con token.</li>
+      <li>Traspasar bienes entre unidades con token.</li>
+      <li>Reporte de activos por usuario con token.</li>
+      <li>Firmar el acta con token de confirmación.</li>
     </ul>
-    <p>La custodia cambia cuando la firma queda guardada. <a href="mesa.html#firmas">Ver firmas en la mesa web</a></p>
+    <p>Sin token válido no se confirma. La custodia cambia cuando la firma queda guardada. <a href="mesa.html#firmas">Ver firmas en la mesa web</a></p>
   </div>
   <script>
-    const titles = { buscar:"Buscar activo", acta:"Acta de transferencia", traspaso:"Traspaso de unidad", reporte:"Activos por usuario", firma:"Firmar acta" };
+    const titles = {
+      buscar: "Buscar activo",
+      acta: "Acta de transferencia",
+      traspaso: "Traspaso de unidad",
+      reporte: "Activos por usuario",
+      firma: "Firmar acta",
+      listo: "Operación confirmada"
+    };
+    const saves = {
+      transferencia: { view: "buscar", label: "Confirmar transferencia", next: "acta" },
+      envio: { view: "acta", label: "Confirmar y enviar a firma", next: "firma" },
+      traspaso: { view: "traspaso", label: "Confirmar acta de traspaso", next: "firma" },
+      reporte: { view: "reporte", label: "Confirmar reporte firmado", next: "listo" },
+      firma: { view: "firma", label: "Confirmar firma", next: "listo" }
+    };
+    const viewSave = {
+      buscar: "transferencia",
+      acta: "envio",
+      traspaso: "traspaso",
+      reporte: "reporte",
+      firma: "firma"
+    };
+    let pending = null;
+    let currentToken = "";
+    let left = 60;
+    let timer = null;
+
+    function code() {
+      const n = String(Math.floor(100000 + Math.random() * 900000));
+      return n.slice(0, 3) + " " + n.slice(3);
+    }
+    function currentView() {
+      return document.querySelector(".view.on");
+    }
+    function paintToken() {
+      const view = currentView();
+      if (!view) return;
+      const codeEl = view.querySelector(".token-code");
+      const timeEl = view.querySelector(".token-time");
+      const btn = view.querySelector("[data-save]");
+      if (codeEl) codeEl.textContent = currentToken || "000 000";
+      if (timeEl) timeEl.textContent = left > 0 ? "Válido " + left + " segundos · un solo uso" : "Token vencido · genere otro";
+      if (btn) btn.disabled = left <= 0 || !currentToken;
+    }
     function show(id) {
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === id));
       document.querySelectorAll(".nav button").forEach((b) => b.classList.toggle("on", b.dataset.go === id));
       document.getElementById("title").textContent = titles[id] || titles.buscar;
     }
-    document.querySelectorAll("[data-go]").forEach((el) => el.addEventListener("click", () => { location.hash = el.dataset.go; show(el.dataset.go); }));
-    show((location.hash || "#buscar").replace("#", ""));
+    function stopTimer() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+    function tick() {
+      left -= 1;
+      if (left <= 0) {
+        stopTimer();
+        left = 0;
+      }
+      paintToken();
+    }
+    function issue(kind) {
+      pending = kind;
+      currentToken = code();
+      left = 60;
+      stopTimer();
+      timer = setInterval(tick, 1000);
+      paintToken();
+    }
+    function open(id) {
+      const view = titles[id] ? id : "buscar";
+      show(view);
+      if (viewSave[view]) issue(viewSave[view]);
+      else {
+        stopTimer();
+        pending = null;
+        currentToken = "";
+      }
+    }
+    function confirmSave(kind) {
+      if (!pending || pending !== kind || left <= 0 || !currentToken) return;
+      const done = saves[pending];
+      const used = currentToken;
+      stopTimer();
+      currentToken = "";
+      if (done.next === "firma") {
+        document.getElementById("firma-acta").textContent = pending === "traspaso" ? "U-019 · espera su firma" : "T-044 · espera su firma";
+      }
+      if (done.next === "listo") {
+        document.getElementById("listo-op").textContent = done.label;
+        document.getElementById("listo-token").textContent = used;
+      }
+      pending = null;
+      location.hash = done.next;
+      open(done.next);
+    }
+    document.querySelectorAll("[data-go]").forEach((el) => el.addEventListener("click", () => {
+      location.hash = el.dataset.go;
+      open(el.dataset.go);
+    }));
+    document.querySelectorAll("[data-save]").forEach((el) => el.addEventListener("click", () => confirmSave(el.dataset.save)));
+    window.addEventListener("hashchange", () => open((location.hash || "#buscar").replace("#", "")));
+    open((location.hash || "#buscar").replace("#", ""));
   </script>
 </body>
 </html>

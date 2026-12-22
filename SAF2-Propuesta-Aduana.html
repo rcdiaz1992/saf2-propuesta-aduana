@@ -61,7 +61,7 @@
           <div style="color:var(--gold);font-weight:700;letter-spacing:.12em;">ADUANA NACIONAL</div>
           <p style="color:var(--soft);margin-top:48px;font-weight:700;">PROPUESTA SAF 2.0</p>
           <h1 style="font-size:38px;color:#fff;margin:12px 0 16px;line-height:1.1;">Registro más corto, web nueva<br>y una app que también firma actas</h1>
-          <p style="color:#d5dee7;font-size:20px;max-width:940px;">El alta deja de ser una sola ficha. La información actual migra a la nueva estructura. La aplicación busca el bien, genera la transferencia, traspasa entre unidades, reporta por usuario y pide la firma del acta.</p>
+          <p style="color:#d5dee7;font-size:20px;max-width:940px;">El alta deja de ser una sola ficha. La información actual migra a la nueva estructura. La aplicación busca el bien, genera la transferencia, traspasa entre unidades, reporta por usuario y confirma cada firma con token.</p>
           <p style="position:absolute;bottom:34px;color:#5c6b7a;">Diciembre 2026 · Uso interno · Use Siguiente para avanzar</p>
         </div>
       </section>
@@ -183,23 +183,23 @@
         <div class="head"><div class="kicker">Aplicación</div><h1>El celular busca, transfiere, reporta y firma</h1></div>
         <div class="body">
           <div class="grid3">
-            <div class="card"><h3>Buscar activos</h3><p>Lee el código de barras o QR y muestra bien, unidad, responsable y última acta.</p></div>
-            <div class="card"><h3>Acta de transferencia</h3><p>Genera el acta desde el bien leído, con origen y destino.</p></div>
-            <div class="card"><h3>Traspaso de unidad</h3><p>Pasa un lote de bienes de una unidad a otra y deja el acta del lote.</p></div>
-            <div class="card"><h3>Reporte por usuario</h3><p>Lista los activos del responsable con el acta y el estado de la firma.</p></div>
-            <div class="card"><h3>Firma del acta</h3><p>Quien entrega y quien recibe firman en el celular o en la mesa.</p></div>
-            <div class="card"><h3>Token por guardado</h3><p>Buscar es consulta. Generar, traspasar o firmar pide un token de un solo uso.</p></div>
+            <div class="card"><h3>Buscar activos</h3><p>Lee el código de barras o QR y confirma la transferencia con el token de firma.</p></div>
+            <div class="card"><h3>Acta de transferencia</h3><p>Genera el acta desde el bien leído y la confirma con el token de firma.</p></div>
+            <div class="card"><h3>Traspaso de unidad</h3><p>Pasa un lote de una unidad a otra y confirma el acta con token.</p></div>
+            <div class="card"><h3>Reporte por usuario</h3><p>Lista los activos del responsable y confirma el reporte con token.</p></div>
+            <div class="card"><h3>Firma del acta</h3><p>Quien entrega y quien recibe confirman la firma con el token.</p></div>
+            <div class="card"><h3>Token de confirmación</h3><p>Cada pantalla de operación muestra el token de confirmación de firma.</p></div>
           </div>
-          <div class="banner">La custodia cambia cuando la firma queda guardada. El reporte por usuario solo muestra lo confirmado.</div>
+          <div class="banner">Sin token válido la aplicación no confirma. La custodia cambia cuando la firma queda guardada.</div>
         </div>
         <div class="foot"><span><a class="link" href="pantallas/app.html">Abrir aplicación</a></span><span>9 / 14</span></div>
       </section>
 
       <section class="slide">
         <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Aplicación</div><h1>Buscar el bien, armar el acta y firmar en el mismo celular</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/app.png" alt="Pantallas de la aplicación"></div>
-        <div class="foot"><span><a class="link" href="pantallas/app.html#firma">Abrir firma del acta</a></span><span>10 / 14</span></div>
+        <div class="head"><div class="kicker">Aplicación</div><h1>Cada pantalla confirma la firma con token</h1></div>
+        <div class="splitbody"><img class="shot" src="pantallas/app.png" alt="Pantallas de la aplicación con token de confirmación de firma"></div>
+        <div class="foot"><span><a class="link" href="pantallas/app.html">Abrir aplicación</a></span><span>10 / 14</span></div>
       </section>
 
       <section class="slide">

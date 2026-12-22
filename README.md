@@ -12,7 +12,7 @@ Abra `SAF2-Propuesta-Aduana.html` en el navegador. Use **Anterior**, **Siguiente
 - `pantallas/saf-real.html`: pantallas capturadas en el sistema actual
 - `pantallas/mesa.html`: mesa web con registro, transferencias, firmas y reporte por usuario
 - `pantallas/migracion.html`: plan de migración de la información actual
-- `pantallas/app.html`: aplicación para buscar, generar actas, traspasar, reportar y firmar
+- `pantallas/app.html`: aplicación para buscar, generar actas, traspasar, reportar y firmar. Cada pantalla muestra el token de confirmación de firma
 - `pantallas/tablas.html`: qué tablas cambian para la nueva versión
 
-Las pantallas del sistema actual son capturas del SAF vigente. El alta nueva separa identidad, compra, custodia y confirmación. La custodia cambia cuando el acta queda firmada.
+Las pantallas del sistema actual son capturas del SAF vigente. El alta nueva separa identidad, compra, custodia y confirmación. En la aplicación, cada pantalla de operación muestra el token de confirmación de firma. La custodia cambia cuando el acta queda firmada.
