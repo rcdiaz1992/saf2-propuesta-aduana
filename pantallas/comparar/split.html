@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAF · Pantallas divididas actual vs propuesta</title>
+  <style>
+    :root {
+      --navy:#0b2e4a; --deep:#071f33; --gold:#c4962c; --ink:#1a2332; --muted:#5c6b7a;
+      --line:#d5dee7; --bg:#eef2f6; --ok:#1e7a46; --warn:#b57612; --lte:#3c8dbc; --lte-d:#367fa9;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { width:1440px; height:900px; overflow:hidden; font-family:"Segoe UI",Calibri,sans-serif; background:#0a1622; color:var(--ink); }
+    .page { width:1440px; height:900px; display:flex; flex-direction:column; background:#0a1622; }
+    .bar { height:52px; background:var(--deep); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 22px; }
+    .bar small { color:var(--gold); font-weight:700; letter-spacing:.08em; font-size:11px; }
+    .bar h1 { font-size:18px; font-weight:700; margin-top:1px; }
+    .bar .note { color:#d5dee7; font-size:13px; max-width:420px; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .split { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px 12px 8px; }
+    .pane { background:#fff; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid #1e4a6b; }
+    .pane-h { height:36px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:12px; font-weight:700; }
+    .pane.now .pane-h { background:#dfe6ee; color:#334155; }
+    .pane.new .pane-h { background:var(--navy); color:#fff; }
+    .pane-h span { font-weight:400; opacity:.85; }
+    .view { display:none; height:100%; }
+    .view.on { display:flex; flex-direction:column; height:100%; }
+    .foot { height:34px; color:#d5dee7; font-size:12px; display:flex; align-items:center; justify-content:space-between; padding:0 18px 8px; }
+    .foot b { color:var(--gold); }
+
+    .legacy { flex:1; display:grid; grid-template-columns:168px 1fr; background:#ecf0f5; }
+    .lte-side { background:#222d32; color:#b8c7ce; font-size:12px; }
+    .lte-brand { background:#367fa9; color:#fff; padding:10px 12px; font-weight:700; font-size:14px; }
+    .lte-user { padding:10px 12px; border-bottom:1px solid #1a2226; line-height:1.35; }
+    .lte-user b { color:#fff; display:block; }
+    .lte-menu { padding:8px 0; }
+    .lte-menu div { padding:7px 12px; }
+    .lte-menu .on { background:#1e282c; color:#fff; border-left:3px solid var(--lte); }
+    .lte-main { display:flex; flex-direction:column; min-width:0; }
+    .lte-top { height:40px; background:#3c8dbc; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:13px; }
+    .lte-body { padding:12px; overflow:hidden; }
+    .lte-box { background:#fff; border-top:3px solid var(--lte); box-shadow:0 1px 1px rgba(0,0,0,.1); padding:12px; }
+    .lte-box h2 { font-size:16px; color:#444; margin-bottom:8px; }
+    .lte-box p, .muted { color:#666; font-size:12px; line-height:1.35; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { border:1px solid #d2d6de; padding:6px 7px; text-align:left; }
+    th { background:#f4f4f4; color:#333; }
+    .btn { display:inline-block; border:0; border-radius:3px; padding:6px 10px; font-size:12px; font-weight:700; }
+    .btn.p { background:#3c8dbc; color:#fff; }
+    .btn.g { background:#00a65a; color:#fff; }
+    .btn.w { background:#f39c12; color:#fff; }
+    .row { display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
+    .field { background:#fff; border:1px solid #d2d6de; padding:6px 8px; font-size:12px; min-width:140px; }
+    .alert { background:#fcf8e3; border:1px solid #faebcc; color:#8a6d3b; padding:8px; font-size:12px; margin-top:8px; }
+
+    .nuevo { flex:1; display:grid; grid-template-columns:176px 1fr; background:#f4f7fa; }
+    .n-side { background:var(--navy); color:#d5dee7; font-size:12px; padding:10px 8px; }
+    .n-brand { padding:6px 8px 12px; border-bottom:1px solid #1e4a6b; margin-bottom:8px; }
+    .n-brand small { color:var(--gold); font-weight:700; letter-spacing:.08em; font-size:10px; }
+    .n-brand b { display:block; color:#fff; font-size:16px; margin-top:3px; }
+    .n-side div.item { padding:8px 10px; border-radius:8px; margin:2px 0; }
+    .n-side .on { background:#134066; color:#fff; font-weight:700; }
+    .n-main { display:flex; flex-direction:column; min-width:0; }
+    .n-top { height:42px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 14px; font-size:12px; color:var(--muted); }
+    .n-top b { color:var(--navy); }
+    .n-body { padding:12px 14px; }
+    .n-body h2 { color:var(--navy); font-size:20px; }
+    .lead { color:var(--muted); font-size:12px; margin:4px 0 10px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+    .kpi span { color:var(--muted); font-size:11px; }
+    .kpi b { display:block; color:var(--navy); font-size:20px; margin-top:2px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; }
+    .card h3 { color:var(--navy); font-size:14px; margin-bottom:6px; }
+    .grid2 { display:grid; grid-template-columns:1.15fr .85fr; gap:8px; }
+    .chip { display:inline-block; border-radius:999px; padding:2px 7px; font-size:11px; font-weight:700; }
+    .chip.ok { background:#e8f3ea; color:var(--ok); }
+    .chip.warn { background:#fff4de; color:var(--warn); }
+    .chip.navy { background:#eef3f7; color:var(--navy); }
+    .nbtn { border:0; border-radius:8px; padding:7px 11px; font-size:12px; font-weight:700; }
+    .nbtn.gold { background:var(--gold); color:var(--navy); }
+    .nbtn.navy { background:var(--navy); color:#fff; }
+    .tabs { display:flex; gap:6px; margin:8px 0; }
+    .tabs span { background:#eef3f7; color:var(--navy); border-radius:999px; padding:4px 9px; font-size:11px; font-weight:700; }
+    .tabs .on { background:var(--navy); color:#fff; }
+    .note { margin-top:8px; background:#eef3f7; color:var(--navy); border-radius:8px; padding:8px 10px; font-size:12px; }
+    .phone { width:168px; border:3px solid var(--navy); border-radius:14px; background:#fff; overflow:hidden; }
+    .phone .ph { background:var(--navy); color:#fff; padding:8px; font-size:11px; }
+    .phone .pb { padding:8px; font-size:11px; }
+    .scan { height:92px; background:#10283c; border-radius:8px; margin:6px 0; position:relative; }
+    .scan:before { content:""; position:absolute; inset:18px 28px; border:2px solid var(--gold); border-radius:8px; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+        <div class="bar">
+      <div>
+        <small>ADUANA NACIONAL · COMPARACIÓN</small>
+        <h1 id="title">Estructura de trabajo</h1>
+      </div>
+      <div class="note" id="subtitle" hidden>Menú de módulos frente a mesa por procesos</div>
+    </div>
+    <div class="split">
+      <section class="pane now">
+        <div class="pane-h">Hoy · SAF actual <span>Struts · JSP · AdminLTE</span></div>
+        <div class="view on" data-view="estructura">
+          <div class="legacy">
+            <aside class="lte-side">
+              <div class="lte-brand">Activos SAF</div>
+              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
+              <div class="lte-menu">
+                <div>Inicio</div>
+                <div class="on">Activos</div>
+                <div>Documentos / Actas</div>
+                <div>Inventarios</div>
+                <div>Revalúos</div>
+                <div>Mejoras y rebajas</div>
+                <div>Depreciación</div>
+                <div>Reportes</div>
+                <div>Bajar / Subir</div>
+                <div>Administración</div>
+              </div>
+            </aside>
+            <div class="lte-main">
+              <div class="lte-top"><span>SAF · Sistema de Activos Fijos</span><span>Versión vigente</span></div>
+              <div class="lte-body">
+                <div class="lte-box">
+                  <h2>Registro de activos</h2>
+                  <p>La pantalla pide rubro, regional, código, oficina, funcionario, ubicación y valores en el mismo formulario.</p>
+                  <div class="row">
+                    <div class="field">Rubro · 01</div>
+                    <div class="field">Código · 0100245</div>
+                    <div class="field">Oficina · Almacén</div>
+                  </div>
+                  <table>
+                    <tr><th>Código</th><th>Descripción</th><th>Funcionario</th><th>Estado</th></tr>
+                    <tr><td>010100245</td><td>Computadora portátil</td><td>Custodio 214</td><td>Bueno</td></tr>
+                    <tr><td>010100198</td><td>Impresora láser</td><td>Custodio 088</td><td>Bueno</td></tr>
+                    <tr><td>010100077</td><td>Escritorio metálico</td><td>Custodio 041</td><td>Regular</td></tr>
+                  </table>
+                  <div class="alert">Custodia, valor e identidad viven en la misma ficha. El menú replica tablas y procesos Struts.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="expediente">
+          <div class="legacy">
+            <aside class="lte-side">
+              <div class="lte-brand">Activos SAF</div>
+              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
+              <div class="lte-menu"><div class="on">Activos</div><div>Documentos</div><div>Inventarios</div><div>Revalúos</div></div>
+            </aside>
+            <div class="lte-main">
+              <div class="lte-top"><span>Ficha del activo</span><span>Modificar</span></div>
+              <div class="lte-body">
+                <div class="lte-box">
+                  <h2>Activo 010100245</h2>
+                  <table>
+                    <tr><th>Campo</th><th>Valor en la misma ficha</th></tr>
+                    <tr><td>Código de barras</td><td>010100245</td></tr>
+                    <tr><td>Oficina / funcionario</td><td>Almacén Central · Custodio 214</td></tr>
+                    <tr><td>Ubicación / estado</td><td>Piso 2 · Bueno</td></tr>
+                    <tr><td>Valor Bs / USD / UFV</td><td>8.450,00 · 1.214 · 3.980</td></tr>
+                    <tr><td>Serie / marca</td><td>SN-88421 · Institucional</td></tr>
+                  </table>
+                  <div class="row"><button class="btn p">Guardar</button><button class="btn w">Imprimir</button></div>
+                  <div class="alert">Un cambio de oficina pisa el dato vigente. El historial de custodia no se ve en esta ficha.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="inventario">
+          <div class="legacy">
+            <aside class="lte-side">
+              <div class="lte-brand">Activos SAF</div>
+              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
+              <div class="lte-menu"><div>Activos</div><div class="on">Inventarios</div><div>Bajar / Subir</div></div>
+            </aside>
+            <div class="lte-main">
+              <div class="lte-top"><span>Inventario nacional</span><span>Carga por archivo</span></div>
+              <div class="lte-body">
+                <div class="lte-box">
+                  <h2>Bajar tablas · leer · subir Excel</h2>
+                  <div class="row"><button class="btn p">Bajar</button><button class="btn g">Subir archivo</button></div>
+                  <table>
+                    <tr><th>Paso</th><th>Herramienta</th><th>Resultado</th></tr>
+                    <tr><td>1. Bajar padrón</td><td>Archivo local</td><td>Tablas de la regional</td></tr>
+                    <tr><td>2. Leer códigos</td><td>Lector QR / barras</td><td>Filas en el lector</td></tr>
+                    <tr><td>3. Armar planilla</td><td>Excel 12 y 13 columnas</td><td>Archivo .xls</td></tr>
+                    <tr><td>4. Subir y validar</td><td>Pantalla Subir</td><td>Lote o corte</td></tr>
+                  </table>
+                  <div class="alert">El inventario nacional depende del lector y de la planilla. No hay campaña, foto ni avance en vivo.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="movimiento">
+          <div class="legacy">
+            <aside class="lte-side">
+              <div class="lte-brand">Activos SAF</div>
+              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
+              <div class="lte-menu"><div>Activos</div><div class="on">Documentos / Actas</div></div>
+            </aside>
+            <div class="lte-main">
+              <div class="lte-top"><span>Documentos</span><span>Acta de entrega</span></div>
+              <div class="lte-body">
+                <div class="lte-box">
+                  <h2>Acta en escritorio</h2>
+                  <div class="row">
+                    <div class="field">Tipo · Entrega</div>
+                    <div class="field">Número · E-214</div>
+                    <div class="field">Fecha · 21/12/2026</div>
+                  </div>
+                  <table>
+                    <tr><th>Código</th><th>Destino</th><th>Funcionario</th></tr>
+                    <tr><td>010100245</td><td>Almacén Central</td><td>Custodio 214</td></tr>
+                    <tr><td>010100246</td><td>Almacén Central</td><td>Custodio 214</td></tr>
+                  </table>
+                  <div class="row"><button class="btn p">Confirmar acta</button><button class="btn w">Reporte</button></div>
+                  <div class="alert">La asignación se cierra en oficina. Quien recibe el bien no deja conformidad en el sistema.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="reportes">
+          <div class="legacy">
+            <aside class="lte-side">
+              <div class="lte-brand">Activos SAF</div>
+              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
+              <div class="lte-menu"><div class="on">Reportes</div><div>Depreciación</div></div>
+            </aside>
+            <div class="lte-main">
+              <div class="lte-top"><span>Consulta de activos</span><span>Jasper</span></div>
+              <div class="lte-body">
+                <div class="lte-box">
+                  <h2>Condiciones del reporte</h2>
+                  <div class="row">
+                    <div class="field">Regional · Oficina Central</div>
+                    <div class="field">Grupo contable</div>
+                    <div class="field">Con baja / activos</div>
+                  </div>
+                  <div class="row"><button class="btn p">Buscar</button><button class="btn g">PDF</button><button class="btn w">Excel</button></div>
+                  <table>
+                    <tr><th>Código</th><th>Descripción</th><th>Oficina</th><th>Valor</th></tr>
+                    <tr><td>010100245</td><td>Computadora portátil</td><td>Almacén</td><td>8.450,00</td></tr>
+                    <tr><td>010100198</td><td>Impresora láser</td><td>Sistemas</td><td>3.120,00</td></tr>
+                  </table>
+                  <div class="alert">Cada reporte Jasper arma su propia consulta. La plantilla oficial no está separada del dato.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="campo">
+          <div class="legacy">
+            <aside class="lte-side">
+              <div class="lte-brand">Activos SAF</div>
+              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
+              <div class="lte-menu"><div class="on">Inventarios</div></div>
+            </aside>
+            <div class="lte-main">
+              <div class="lte-top"><span>Inventarios</span><span>Captura en web</span></div>
+              <div class="lte-body">
+                <div class="lte-box">
+                  <h2>Registro por código de barras</h2>
+                  <div class="row">
+                    <div class="field">Código · 010100245</div>
+                    <div class="field">Fecha · 21/12/2026</div>
+                    <div class="field">Oficina hallada</div>
+                    <div class="field">Funcionario</div>
+                  </div>
+                  <div class="row"><button class="btn p">Guardar lectura</button></div>
+                  <p class="muted">A nivel nacional este formulario no alcanza: se baja la regional, se lee con pistola y se sube el Excel.</p>
+                  <div class="alert">No hay aplicación de campo, foto, trabajo sin red ni cola de sincronización.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane new">
+        <div class="pane-h">Propuesta · mesa patrimonial <span>Angular · NestJS · Carbone</span></div>
+        <div class="view on" data-view="estructura">
+          <div class="nuevo">
+            <aside class="n-side">
+              <div class="n-brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
+              <div class="item on">Mesa de trabajo</div>
+              <div class="item">Expediente del bien</div>
+              <div class="item">Campañas</div>
+              <div class="item">Movimientos</div>
+              <div class="item">Cierre contable</div>
+              <div class="item">Centro Carbone</div>
+              <div class="item">Campo</div>
+            </aside>
+            <div class="n-main">
+              <div class="n-top"><span>Oficina Central · TGN</span><span>Usuario institucional · <b>Patrimonio</b></span></div>
+              <div class="n-body">
+                <h2>Mesa de trabajo</h2>
+                <p class="lead">El día empieza por pendientes, no por el menú de tablas.</p>
+                <div class="kpis">
+                  <div class="kpi"><span>Campaña abierta</span><b>68%</b></div>
+                  <div class="kpi"><span>Diferencias</span><b>46</b></div>
+                  <div class="kpi"><span>Movimientos por firmar</span><b>9</b></div>
+                  <div class="kpi"><span>Cierre del mes</span><b>Listo</b></div>
+                </div>
+                <div class="grid2">
+                  <div class="card">
+                    <h3>Pendientes de hoy</h3>
+                    <table>
+                      <tr><th>Proceso</th><th>Qué espera</th></tr>
+                      <tr><td>Campaña 2026</td><td>Confirmar 12 faltantes</td></tr>
+                      <tr><td>Movimiento M-088</td><td>Conformidad de Sistemas</td></tr>
+                      <tr><td>Cierre noviembre</td><td>Cuadre de depreciación</td></tr>
+                    </table>
+                  </div>
+                  <div class="card">
+                    <h3>Por qué cambia la estructura</h3>
+                    <p class="lead">Identidad, custodia, campaña y valor dejan de mezclarse en una sola ficha y en un solo menú.</p>
+                    <div class="note">El código de barras impreso se conserva. Cambia la forma de trabajar.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="expediente">
+          <div class="nuevo">
+            <aside class="n-side">
+              <div class="n-brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
+              <div class="item">Mesa de trabajo</div>
+              <div class="item on">Expediente del bien</div>
+              <div class="item">Campañas</div>
+              <div class="item">Movimientos</div>
+            </aside>
+            <div class="n-main">
+              <div class="n-top"><span>Expediente 010100245</span><span>Identidad única</span></div>
+              <div class="n-body">
+                <h2>Computadora portátil</h2>
+                <p class="lead">Una sola ficha, cuatro libros separados.</p>
+                <div class="tabs"><span class="on">Identidad</span><span>Custodia</span><span>Valor</span><span>Historia</span></div>
+                <div class="grid2">
+                  <div class="card">
+                    <h3>Identidad</h3>
+                    <table>
+                      <tr><td>Código de barras</td><td>010100245</td></tr>
+                      <tr><td>Rubro / serie</td><td>01 · SN-88421</td></tr>
+                      <tr><td>Estado físico</td><td><span class="chip ok">Bueno</span></td></tr>
+                    </table>
+                  </div>
+                  <div class="card">
+                    <h3>Custodia vigente</h3>
+                    <table>
+                      <tr><td>Oficina</td><td>Almacén Central</td></tr>
+                      <tr><td>Responsable</td><td>Custodio 214</td></tr>
+                      <tr><td>Desde</td><td>Acta E-214</td></tr>
+                    </table>
+                  </div>
+                </div>
+                <div class="note">Un hallazgo de inventario no pisa la custodia. Primero queda diferencia; después se confirma el movimiento.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="inventario">
+          <div class="nuevo">
+            <aside class="n-side">
+              <div class="n-brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
+              <div class="item">Mesa de trabajo</div>
+              <div class="item on">Campañas</div>
+              <div class="item">Campo</div>
+            </aside>
+            <div class="n-main">
+              <div class="n-top"><span>Campaña nacional 2026</span><span>Avance por regional</span></div>
+              <div class="n-body">
+                <h2>Campaña de inventario</h2>
+                <p class="lead">La lectura nace en campo. El Excel deja de ser el puente.</p>
+                <div class="kpis">
+                  <div class="kpi"><span>Esperados</span><b>4.812</b></div>
+                  <div class="kpi"><span>Leídos</span><b>3.271</b></div>
+                  <div class="kpi"><span>Diferencias</span><b>46</b></div>
+                  <div class="kpi"><span>Sin etiqueta</span><b>9</b></div>
+                </div>
+                <div class="card">
+                  <table>
+                    <tr><th>Código</th><th>Oficina sistema</th><th>Oficina hallada</th><th>Resultado</th><th>Evidencia</th></tr>
+                    <tr><td>010100245</td><td>Almacén Central</td><td>Almacén Central</td><td><span class="chip ok">Conforme</span></td><td>Foto</td></tr>
+                    <tr><td>010100198</td><td>Sistemas</td><td>Archivo</td><td><span class="chip warn">Otra oficina</span></td><td>Foto</td></tr>
+                    <tr><td>010100077</td><td>Patrimonio</td><td>—</td><td><span class="chip warn">Faltante</span></td><td>—</td></tr>
+                  </table>
+                </div>
+                <div class="row" style="margin-top:8px;"><button class="nbtn navy">Cerrar campaña</button><button class="nbtn gold">Acta de cierre Carbone</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="movimiento">
+          <div class="nuevo">
+            <aside class="n-side">
+              <div class="n-brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
+              <div class="item">Expediente del bien</div>
+              <div class="item on">Movimientos</div>
+              <div class="item">Centro Carbone</div>
+            </aside>
+            <div class="n-main">
+              <div class="n-top"><span>Movimiento M-088</span><span>Espera conformidad</span></div>
+              <div class="n-body">
+                <h2>Transferencia con conformidad</h2>
+                <p class="lead">La asignación es un movimiento. La ficha no se pisa a mano.</p>
+                <div class="grid2">
+                  <div class="card">
+                    <h3>Origen y destino</h3>
+                    <table>
+                      <tr><td>Bien</td><td>010100198 · Impresora</td></tr>
+                      <tr><td>Origen</td><td>Sistemas · Custodio 088</td></tr>
+                      <tr><td>Destino</td><td>Archivo · Custodio 077</td></tr>
+                      <tr><td>Estado</td><td><span class="chip warn">Pendiente de firma</span></td></tr>
+                    </table>
+                  </div>
+                  <div class="card">
+                    <h3>Qué mejora</h3>
+                    <p class="lead">Quien recibe confirma en la mesa o en el celular. Recién entonces cambia la custodia vigente y se imprime el acta Carbone.</p>
+                    <div class="row"><button class="nbtn navy">Registrar conformidad</button></div>
+                  </div>
+                </div>
+                <div class="note">El libro de movimientos guarda quién tenía el bien, desde cuándo y con qué documento.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="reportes">
+          <div class="nuevo">
+            <aside class="n-side">
+              <div class="n-brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
+              <div class="item">Cierre contable</div>
+              <div class="item on">Centro Carbone</div>
+            </aside>
+            <div class="n-main">
+              <div class="n-top"><span>Centro de reportes</span><span>Plantillas oficiales</span></div>
+              <div class="n-body">
+                <h2>Reportes de activos</h2>
+                <p class="lead">NestJS arma el JSON de libros confirmados. Carbone emite el documento.</p>
+                <div class="grid2">
+                  <div class="card">
+                    <h3>Catálogo</h3>
+                    <table>
+                      <tr><th>Reporte</th><th>Salida</th></tr>
+                      <tr><td>Inventario general</td><td>PDF · XLSX</td></tr>
+                      <tr><td>Acta de movimiento</td><td>DOCX · PDF</td></tr>
+                      <tr><td>Faltantes y sobrantes</td><td>PDF</td></tr>
+                      <tr><td>Depreciación mensual</td><td>XLSX · PDF</td></tr>
+                    </table>
+                  </div>
+                  <div class="card">
+                    <h3>Vista previa</h3>
+                    <p class="lead">Inventario general · Oficina Central · 21/12/2026</p>
+                    <table>
+                      <tr><th>Código</th><th>Bien</th><th>Valor</th></tr>
+                      <tr><td>010100245</td><td>Portátil</td><td>8.450,00</td></tr>
+                      <tr><td>010100198</td><td>Impresora</td><td>3.120,00</td></tr>
+                    </table>
+                    <div class="row" style="margin-top:8px;"><button class="nbtn gold">Generar con Carbone</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-view="campo">
+          <div class="nuevo">
+            <aside class="n-side">
+              <div class="n-brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
+              <div class="item on">Campo</div>
+              <div class="item">Campañas</div>
+            </aside>
+            <div class="n-main">
+              <div class="n-top"><span>Captura de campo</span><span>Con y sin red</span></div>
+              <div class="n-body">
+                <h2>App junto al bien</h2>
+                <p class="lead">La pistola y el Excel se reemplazan por lectura, foto y cola local.</p>
+                <div class="grid2">
+                  <div class="card">
+                    <h3>Lectura en campaña</h3>
+                    <table>
+                      <tr><td>Código leído</td><td>010100245</td></tr>
+                      <tr><td>Oficina hallada</td><td>Almacén Central</td></tr>
+                      <tr><td>Evidencia</td><td>Foto de etiqueta</td></tr>
+                      <tr><td>Red</td><td><span class="chip navy">Cola local · 14</span></td></tr>
+                    </table>
+                    <div class="note">Al sincronizar no se duplica la lectura. La diferencia espera al encargado.</div>
+                  </div>
+                  <div class="phone">
+                    <div class="ph">SAF Campo · Inventario</div>
+                    <div class="pb">
+                      <div class="scan"></div>
+                      <b>010100245</b>
+                      <div>Almacén Central · Bueno</div>
+                      <div style="margin-top:6px;"><span class="chip ok">Conforme</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="foot"><span id="improve">La mesa trabaja por procesos: expediente, campaña, movimiento, cierre y campo.</span><span>Datos de ejemplo · pantallas ilustrativas</span></div>
+  </div>
+  <script>
+    const meta = {
+      estructura: ["Estructura de trabajo", "Menú de módulos frente a mesa por procesos", "La mesa trabaja por procesos: expediente, campaña, movimiento, cierre y campo."],
+      expediente: ["Expediente del bien", "Ficha única frente a libros separados", "Identidad, custodia, valor e historia quedan visibles sin pisar el dato vigente."],
+      inventario: ["Inventario nacional", "Bajar, Excel y subir frente a campaña con cierre", "La lectura entra a la campaña. La diferencia espera confirmación."],
+      movimiento: ["Asignación y custodia", "Acta de escritorio frente a movimiento con conformidad", "Quien recibe el bien confirma. Recién entonces cambia la custodia."],
+      reportes: ["Reportes de activos", "Consulta Jasper frente a centro Carbone", "El reporte lee libros confirmados y sale con plantilla institucional."],
+      campo: ["Captura nacional", "Lector y planilla frente a app de campo", "El celular lee el código impreso, guarda foto y trabaja sin red."]
+    };
+    const key = (location.hash || "#estructura").replace("#", "");
+    const info = meta[key] || meta.estructura;
+    document.getElementById("title").textContent = info[0];
+    document.getElementById("subtitle").textContent = info[1];
+    document.getElementById("improve").innerHTML = "<b>Mejora.</b> " + info[2];
+    document.querySelectorAll(".view").forEach((el) => el.classList.toggle("on", el.dataset.view === (meta[key] ? key : "estructura")));
+  </script>
+</body>
+</html>
