@@ -26,20 +26,20 @@
     <h1>Migración de la información actual</h1>
   </header>
   <main>
-    <p class="lead">Oracle se mantiene. Las tablas actuales quedan de consulta hasta el corte. El código de barras impreso, el valor y la custodia vigente se trasladan a la estructura nueva.</p>
+    <p class="lead">Oracle se mantiene. Hasta el corte, las tablas actuales se usan para consultar. El código impreso, el valor y la custodia pasan a la estructura nueva.</p>
     <table>
       <thead><tr><th>Fase</th><th>Qué se hace</th><th>Qué se controla</th></tr></thead>
       <tbody>
-        <tr><td class="k">1. Preparar</td><td>Crear las tablas nuevas y copiar catálogos: rubros, grupos, oficinas, funcionarios, ubicaciones, regionales y financiadores.</td><td>Los códigos de catálogo no cambian.</td></tr>
-        <tr><td class="k">2. Bienes</td><td>Cada fila de ACTIVOS pasa a BIEN, CUSTODIA y LIBRO_VALOR.</td><td>Mismo código, misma serie, mismo valor y mismo responsable vigente.</td></tr>
-        <tr><td class="k">3. Actas</td><td>DOCUMENTOS y su detalle pasan a MOVIMIENTO. Un acta confirmada queda con CONFORMIDAD.</td><td>La custodia migrada coincide con la última acta confirmada.</td></tr>
-        <tr><td class="k">4. Inventario</td><td>Las lecturas de INVENTARIOS pasan a campañas históricas cerradas.</td><td>No se reabre un inventario ya cerrado.</td></tr>
-        <tr><td class="k">5. Valor</td><td>Revalúos, mejoras y depreciaciones pasan al libro de valor.</td><td>El total por regional y rubro cuadra con el SAF actual.</td></tr>
-        <tr><td class="k">6. Paralelo</td><td>El SAF actual queda en consulta. SAF 2.0 registra, transfiere y firma.</td><td>Ningún alta nueva vuelve a la ficha única.</td></tr>
-        <tr><td class="k">7. Corte</td><td>Patrimonio y sistemas firman el cuadre. Las tablas viejas quedan solo para auditoría.</td><td>Cantidad de bienes, custodios, actas abiertas y valores.</td></tr>
+        <tr><td class="k">1. Preparar</td><td>Crear las tablas nuevas y copiar rubros, grupos, oficinas, funcionarios, ubicaciones, regionales y financiadores.</td><td>Los códigos de catálogo se mantienen.</td></tr>
+        <tr><td class="k">2. Bienes</td><td>Cada activo pasa a bien, custodia y valor.</td><td>Mismo código, misma serie, mismo valor y mismo responsable.</td></tr>
+        <tr><td class="k">3. Actas</td><td>Las actas pasan a movimiento. Un acta confirmada queda firmada.</td><td>La custodia coincide con la última acta firmada.</td></tr>
+        <tr><td class="k">4. Inventario</td><td>Las lecturas pasan a campañas ya cerradas.</td><td>El inventario cerrado se conserva.</td></tr>
+        <tr><td class="k">5. Valor</td><td>Revalúos, mejoras y depreciaciones pasan al libro de valor.</td><td>El total por regional y rubro coincide con el SAF actual.</td></tr>
+        <tr><td class="k">6. Paralelo</td><td>El SAF actual se usa para consultar. SAF 2.0 registra, transfiere y firma.</td><td>El registro nuevo se hace en cuatro pasos.</td></tr>
+        <tr><td class="k">7. Corte</td><td>Patrimonio y sistemas firman el cuadre. Las tablas anteriores quedan para consulta.</td><td>Cantidad de bienes, responsables, actas abiertas y valores.</td></tr>
       </tbody>
     </table>
-    <div class="note">Si el cuadre no cierra, no hay corte. Las actas no confirmadas llegan como movimientos pendientes de firma. La app y la mesa web empiezan a escribir solo después de migrar bienes, custodias y actas.</div>
+    <div class="note">Si el cuadre no cierra, se espera para el corte. Las actas pendientes llegan para firmar. La aplicación y la web empiezan a grabar cuando ya están migrados los bienes, las custodias y las actas.</div>
   </main>
 </body>
 </html>

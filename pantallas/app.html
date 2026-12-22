@@ -47,9 +47,9 @@
           <div class="card"><span>Custodia</span><b>Sistemas · Responsable de unidad</b></div>
           <div class="card"><span>Última acta</span><b>U-019 · firmada</b></div>
           <div class="token">
-            <span>Token de confirmación de firma</span>
+            <span>Token para confirmar</span>
             <strong class="token-code">000 000</strong>
-            <span class="token-time">Válido 60 segundos · un solo uso</span>
+            <span class="token-time">Vale 60 segundos · se usa una vez</span>
           </div>
           <button class="btn" type="button" data-save="transferencia">Confirmar transferencia</button>
         </div>
@@ -59,11 +59,11 @@
           <div class="card"><span>Destino</span><b>Sistemas</b></div>
           <div class="card"><span>Bienes</span><b>100109858 · Portátil</b></div>
           <div class="token">
-            <span>Token de confirmación de firma</span>
+            <span>Token para confirmar</span>
             <strong class="token-code">000 000</strong>
-            <span class="token-time">Válido 60 segundos · un solo uso</span>
+            <span class="token-time">Vale 60 segundos · se usa una vez</span>
           </div>
-          <button class="btn" type="button" data-save="envio">Confirmar y enviar a firma</button>
+          <button class="btn" type="button" data-save="envio">Enviar a firma</button>
         </div>
         <div class="view" id="traspaso">
           <div class="card"><span>Traspaso</span><b>U-019 · entre unidades</b></div>
@@ -71,35 +71,35 @@
           <div class="card"><span>A</span><b>Sistemas</b></div>
           <div class="card"><span>Lote</span><b>2 bienes seleccionados</b></div>
           <div class="token">
-            <span>Token de confirmación de firma</span>
+            <span>Token para confirmar</span>
             <strong class="token-code">000 000</strong>
-            <span class="token-time">Válido 60 segundos · un solo uso</span>
+            <span class="token-time">Vale 60 segundos · se usa una vez</span>
           </div>
-          <button class="btn" type="button" data-save="traspaso">Confirmar acta de traspaso</button>
+          <button class="btn" type="button" data-save="traspaso">Confirmar traspaso</button>
         </div>
         <div class="view" id="reporte">
           <div class="card"><span>Usuario</span><b>Responsable de Sistemas</b></div>
           <div class="card"><span>100109858</span><b>Portátil · acta U-019 firmada</b></div>
           <div class="card"><span>100109401</span><b>Monitor · acta E-011 firmada</b></div>
           <div class="token">
-            <span>Token de confirmación de firma</span>
+            <span>Token para confirmar</span>
             <strong class="token-code">000 000</strong>
-            <span class="token-time">Válido 60 segundos · un solo uso</span>
+            <span class="token-time">Vale 60 segundos · se usa una vez</span>
           </div>
-          <button class="btn" type="button" data-save="reporte">Confirmar reporte firmado</button>
+          <button class="btn" type="button" data-save="reporte">Confirmar reporte</button>
         </div>
         <div class="view" id="firma">
           <div class="card"><span>Acta</span><b id="firma-acta">T-044 · espera su firma</b></div>
-          <div class="card"><span>Operación</span><b>La firma se confirma con este token</b></div>
+          <div class="card"><span>Firma</span><b>Use el token para firmar</b></div>
           <div class="token">
-            <span>Token de confirmación de firma</span>
+            <span>Token para confirmar</span>
             <strong class="token-code">000 000</strong>
-            <span class="token-time">Válido 60 segundos · un solo uso</span>
+            <span class="token-time">Vale 60 segundos · se usa una vez</span>
           </div>
           <button class="btn" type="button" data-save="firma">Confirmar firma</button>
         </div>
         <div class="view" id="listo">
-          <div class="card"><span>Resultado</span><b class="ok">Operación confirmada</b></div>
+          <div class="card"><span>Resultado</span><b class="ok">Confirmado</b></div>
           <div class="card"><span>Operación</span><b id="listo-op">Confirmar firma</b></div>
           <div class="card"><span>Token usado</span><b id="listo-token">000 000</b></div>
           <button class="btn" type="button" data-go="buscar">Volver a buscar</button>
@@ -114,16 +114,16 @@
     </div>
   </div>
   <div class="side">
-    <h1>Cada pantalla confirma con token</h1>
-    <p>Buscar, generar el acta, traspasar, reportar y firmar muestran el token de confirmación de la operación de firma. El token es de un solo uso y vale 60 segundos.</p>
+    <h1>Cada pantalla pide un token</h1>
+    <p>Para confirmar hay que usar el token. Vale 60 segundos y sirve una sola vez.</p>
     <ul>
       <li>Buscar por código de barras o QR.</li>
-      <li>Generar acta de transferencia con token.</li>
-      <li>Traspasar bienes entre unidades con token.</li>
-      <li>Reporte de activos por usuario con token.</li>
-      <li>Firmar el acta con token de confirmación.</li>
+      <li>Armar el acta de transferencia.</li>
+      <li>Traspasar bienes entre unidades.</li>
+      <li>Ver los activos de un usuario.</li>
+      <li>Firmar el acta con el token.</li>
     </ul>
-    <p>Sin token válido no se confirma. La custodia cambia cuando la firma queda guardada. <a href="mesa.html#firmas">Ver firmas en la mesa web</a></p>
+    <p>La aplicación confirma con el token. La custodia cambia cuando el acta queda firmada. <a href="mesa.html#firmas">Ver firmas en la web</a></p>
   </div>
   <script>
     const titles = {
@@ -132,13 +132,13 @@
       traspaso: "Traspaso de unidad",
       reporte: "Activos por usuario",
       firma: "Firmar acta",
-      listo: "Operación confirmada"
+      listo: "Confirmado"
     };
     const saves = {
       transferencia: { view: "buscar", label: "Confirmar transferencia", next: "acta" },
-      envio: { view: "acta", label: "Confirmar y enviar a firma", next: "firma" },
-      traspaso: { view: "traspaso", label: "Confirmar acta de traspaso", next: "firma" },
-      reporte: { view: "reporte", label: "Confirmar reporte firmado", next: "listo" },
+      envio: { view: "acta", label: "Enviar a firma", next: "firma" },
+      traspaso: { view: "traspaso", label: "Confirmar traspaso", next: "firma" },
+      reporte: { view: "reporte", label: "Confirmar reporte", next: "listo" },
       firma: { view: "firma", label: "Confirmar firma", next: "listo" }
     };
     const viewSave = {
@@ -167,7 +167,7 @@
       const timeEl = view.querySelector(".token-time");
       const btn = view.querySelector("[data-save]");
       if (codeEl) codeEl.textContent = currentToken || "000 000";
-      if (timeEl) timeEl.textContent = left > 0 ? "Válido " + left + " segundos · un solo uso" : "Token vencido · genere otro";
+      if (timeEl) timeEl.textContent = left > 0 ? "Vale " + left + " segundos · se usa una vez" : "El token venció. Abra de nuevo la pantalla";
       if (btn) btn.disabled = left <= 0 || !currentToken;
     }
     function show(id) {
