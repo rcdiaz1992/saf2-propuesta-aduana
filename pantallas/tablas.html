@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reestructuración de tablas · SAF 2.0</title>
+  <style>
+    :root { --navy:#0b2e4a; --gold:#c4962c; --ink:#1a2332; --muted:#5c6b7a; --line:#d5dee7; --bg:#f3f6f9; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",Calibri,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:var(--navy); color:#fff; padding:22px 28px; }
+    header small { color:var(--gold); font-weight:700; letter-spacing:.08em; }
+    h1 { margin-top:6px; font-size:28px; }
+    main { max-width:1180px; margin:0 auto; padding:22px 18px 40px; }
+    p.lead { color:var(--muted); margin:8px 0 16px; line-height:1.4; }
+    table { width:100%; border-collapse:collapse; background:#fff; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--navy); color:#fff; }
+    td.k { color:var(--navy); font-weight:700; width:18%; }
+    .note { margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; color:var(--muted); }
+    a { color:var(--navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <small>ADUANA NACIONAL · SAF 2.0</small>
+    <h1>Qué tablas cambian para Angular y NestJS</h1>
+  </header>
+  <main>
+    <p class="lead">Oracle se mantiene. Los catálogos siguen. Cambia la ficha única, el acta que pisa al custodio y el inventario por Excel. Los nombres finales se ajustan al esquema institucional.</p>
+    <table>
+      <thead>
+        <tr><th>Hoy en el SAF</th><th>Qué guarda ahora</th><th>Cambio para la nueva versión</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">ACTIVOS</td>
+          <td>Una sola ficha con rubro, regional, correlativo, oficina, funcionario, ubicación, valores, revalúo y estado.</td>
+          <td>Se parte en <b>BIEN</b> (identidad y código impreso), <b>CUSTODIA</b> (oficina, funcionario, ubicación y estado vigentes) y <b>LIBRO_VALOR</b> (compra, revalúo, mejora y depreciación).</td>
+        </tr>
+        <tr>
+          <td class="k">DOCUMENTOS y detalle</td>
+          <td>Acta de entrega, devolución, transferencia o baja. Al confirmar, se actualiza el custodio de la ficha.</td>
+          <td>Pasa a <b>MOVIMIENTO</b> y <b>MOVIMIENTO_DETALLE</b>. La custodia cambia solo cuando existe <b>CONFORMIDAD</b>.</td>
+        </tr>
+        <tr>
+          <td class="k">INVENTARIOS</td>
+          <td>Lectura con código, fecha, oficina, funcionario, ubicación, financiador, proyecto, regional y estado.</td>
+          <td>Pasa a <b>CAMPANIA</b>, <b>PADRON_CAMPANIA</b> y <b>LECTURA</b>, con foto, dispositivo, hora y diferencia.</td>
+        </tr>
+        <tr>
+          <td class="k">Bajar / subir y Excel</td>
+          <td><code>bajar_tablas</code>, archivo de 12 y 13 columnas, <code>subir_tablas</code>, <code>subir_tablas2</code> y <code>validar</code>.</td>
+          <td>Se retiran como puente nacional. La app escribe por NestJS. El Excel deja de ser la tabla de paso.</td>
+        </tr>
+        <tr>
+          <td class="k">REVALUOS y MEJORAS</td>
+          <td>Movimientos de valor ligados al activo.</td>
+          <td>Siguen en el libro de valor. El cierre contable los lee sin mezclarlos con la captura de campo.</td>
+        </tr>
+        <tr>
+          <td class="k">Catálogos</td>
+          <td>Rubros, grupos, partidas, oficinas, funcionarios, ubicaciones, regionales, financiadores, proyectos, usuarios y tipos.</td>
+          <td>Se conservan. NestJS los publica a la mesa Angular y a la app.</td>
+        </tr>
+        <tr>
+          <td class="k">Nueva: TOKEN_GUARDADO</td>
+          <td>No existe. El guardado depende de la sesión de escritorio.</td>
+          <td>Cada guardado de la app genera un token de un solo uso, con vigencia corta, usuario, dispositivo y huella de ese guardado. Sin token válido no se escribe.</td>
+        </tr>
+        <tr>
+          <td class="k">Nueva: DISPOSITIVO</td>
+          <td>No existe. El lector entrega un archivo.</td>
+          <td>Registra el celular institucional autorizado para capturar y pedir token.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">La mesa Angular consulta estos libros. NestJS es el único que escribe. La app no graba directo en Oracle. <a href="../diagramas/tablas-saf2.html">Ver diagrama de tablas</a></div>
+  </main>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SAF 2.0 · Aduana Nacional · Nueva estructura patrimonial</title>
+  <title>SAF 2.0 · Aduana Nacional · Registro, migración y aplicación</title>
   <style>
     :root {
       --navy:#0b2e4a; --deep:#071f33; --gold:#c4962c; --soft:#e8d596;
@@ -11,8 +11,8 @@
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     html, body { height:100%; background:#0a1622; font-family:Calibri,"Segoe UI",sans-serif; color:var(--ink); }
-    .stage { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 12px 8px; gap:10px; }
-    .deck { width:min(1280px, calc(100vw - 24px)); aspect-ratio:16/9; position:relative; background:var(--bg); overflow:hidden; }
+    .stage { height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 12px 8px; gap:10px; overflow:hidden; }
+    .deck { width:min(1280px, calc(100vw - 24px), calc((100dvh - 78px) * 16 / 9)); max-height:calc(100dvh - 78px); aspect-ratio:16/9; position:relative; background:var(--bg); overflow:hidden; }
     .slide { display:none; position:absolute; inset:0; background:var(--bg); }
     .slide.active { display:block; }
     .slide.dark { background:var(--deep); color:#fff; }
@@ -25,6 +25,7 @@
     .slide.dark .foot { color:var(--soft); border-color:#1e4a6b; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
     .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; }
     .card h3 { color:var(--navy); font-size:16px; margin-bottom:6px; }
     .card p, .muted { color:var(--muted); font-size:14px; line-height:1.35; }
@@ -32,19 +33,23 @@
     .banner b { color:var(--gold); }
     .cover { padding:46px 60px; height:100%; position:relative; }
     .cover:before { content:""; position:absolute; left:0; top:0; bottom:0; width:12px; background:var(--gold); }
-    .nav { width:min(1280px, calc(100vw - 24px)); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .nav { width:min(1280px, calc(100vw - 24px), calc((100dvh - 78px) * 16 / 9)); display:flex; align-items:center; justify-content:space-between; gap:12px; flex:0 0 auto; }
     .nav button { background:var(--gold); color:var(--navy); border:0; border-radius:8px; padding:10px 18px; font-size:16px; font-weight:700; cursor:pointer; }
     .nav button:disabled { opacity:.4; cursor:default; }
     .nav .meta { color:#d5dee7; font-size:14px; }
-    .shot { width:100%; height:100%; object-fit:contain; object-position:center top; background:#0a1622; border-radius:8px; }
+    .shot { width:100%; height:100%; object-fit:cover; object-position:top center; background:#f3f6f9; border-radius:8px; }
     .splitbody { padding:10px 18px 38px; height:calc(100% - 86px); }
-    .diag { width:100%; height:100%; object-fit:contain; background:#071018; border-radius:8px; }
+    .shots { display:grid; grid-template-columns:1.05fr .95fr; gap:10px; height:100%; }
+    .shots figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; min-height:0; height:100%; }
+    .shots img { width:100%; flex:1 1 0; min-height:0; height:0; object-fit:contain; object-position:center top; background:#f3f6f9; }
+    .shots figcaption { flex:0 0 auto; font-size:12px; color:var(--muted); padding:4px 8px; }
     .link { color:var(--navy); }
-    .pill { display:inline-block; background:#eef3f7; color:var(--navy); border-radius:999px; padding:3px 8px; font-size:12px; font-weight:700; margin:0 4px 4px 0; }
     table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
-    th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+    th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
     th { background:var(--navy); color:#fff; }
-    td.k { color:var(--navy); font-weight:700; width:24%; }
+    td.k { color:var(--navy); font-weight:700; width:18%; }
+    ol.steps { margin:8px 0 0 18px; color:var(--muted); font-size:14px; line-height:1.4; }
+    .num { color:var(--gold); font-weight:700; font-size:12px; letter-spacing:.06em; }
   </style>
 </head>
 <body>
@@ -54,187 +59,211 @@
       <section class="slide dark active">
         <div class="cover">
           <div style="color:var(--gold);font-weight:700;letter-spacing:.12em;">ADUANA NACIONAL</div>
-          <p style="color:var(--soft);margin-top:48px;font-weight:700;">PROPUESTA SAF 2.0 · NUEVA ESTRUCTURA</p>
-          <h1 style="font-size:42px;color:#fff;margin:12px 0 16px;line-height:1.1;">De un menú de módulos<br>a una mesa patrimonial</h1>
-          <p style="color:#d5dee7;font-size:20px;max-width:900px;">La propuesta cambia la forma de trabajar. El código de barras impreso se conserva. Identidad, custodia, campaña, valor y campo dejan de vivir en la misma ficha y en el mismo circuito Excel.</p>
+          <p style="color:var(--soft);margin-top:48px;font-weight:700;">PROPUESTA SAF 2.0</p>
+          <h1 style="font-size:38px;color:#fff;margin:12px 0 16px;line-height:1.1;">Registro más corto, web nueva<br>y una app que también firma actas</h1>
+          <p style="color:#d5dee7;font-size:20px;max-width:940px;">El alta deja de ser una sola ficha. La información actual migra a la nueva estructura. La aplicación busca el bien, genera la transferencia, traspasa entre unidades, reporta por usuario y pide la firma del acta.</p>
           <p style="position:absolute;bottom:34px;color:#5c6b7a;">Diciembre 2026 · Uso interno · Use Siguiente para avanzar</p>
         </div>
       </section>
 
       <section class="slide">
         <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Sistema actual</div><h1>Hoy el SAF se organiza como un menú de tablas Struts</h1></div>
+        <div class="head"><div class="kicker">Sistema vigente</div><h1>Hoy el registro junta identidad, custodia y valor</h1></div>
+        <div class="body">
+          <div class="shots">
+            <figure>
+              <img src="pantallas/saf-real/saf-activos-ficha.png" alt="Ficha de registro del SAF vigente">
+              <figcaption>Captura del SAF vigente · ficha de activos</figcaption>
+            </figure>
+            <div>
+              <div class="card">
+                <h3>Pasos actuales</h3>
+                <ol class="steps">
+                  <li>Elegir regional y financiador.</li>
+                  <li>Entrar a Activos e Insertar.</li>
+                  <li>Elegir rubro y Buscar.</li>
+                  <li>Completar bien, oficina, responsable, ubicación, compra, valor y estado en la misma ficha.</li>
+                  <li>Registrar.</li>
+                  <li>Si el bien cambia de unidad, armar después el acta en Documentos y confirmarla en escritorio.</li>
+                </ol>
+              </div>
+              <div class="banner" style="margin-top:10px;">La consulta de un bien, el acta y el reporte por usuario quedan en pantallas distintas.</div>
+            </div>
+          </div>
+        </div>
+        <div class="foot"><span><a class="link" href="pantallas/saf-real.html">Ver capturas del SAF vigente</a></span><span>2 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Registro</div><h1>El alta nueva queda en cuatro pasos</h1></div>
+        <div class="body">
+          <div class="grid4">
+            <div class="card"><div class="num">PASO 1</div><h3>Identidad</h3><p>Rubro, bien, marca, modelo y serie. El código de barras se genera. No se pide oficina ni valor.</p></div>
+            <div class="card"><div class="num">PASO 2</div><h3>Compra</h3><p>Fecha, proveedor, factura y valor. Ese dato entra al libro de valor.</p></div>
+            <div class="card"><div class="num">PASO 3</div><h3>Custodia</h3><p>Unidad, responsable y ubicación. Queda como primera asignación, lista para firmar.</p></div>
+            <div class="card"><div class="num">PASO 4</div><h3>Confirmar</h3><p>Token de un solo uso. Recién entonces se graba y se puede imprimir la etiqueta.</p></div>
+          </div>
+          <div class="grid2" style="margin-top:10px;">
+            <div class="card"><h3>Hoy</h3><p>Regional, Insertar, rubro y Buscar. Después, una sola ficha con bien, oficina, responsable, ubicación, compra, valor y estado. El cambio de unidad se arma en otra pantalla.</p></div>
+            <div class="card"><h3>Alta nueva</h3><p>Cuatro pasos cortos. El código nace en identidad. La compra entra al libro de valor. La custodia queda como primera asignación y se confirma con un token.</p></div>
+          </div>
+          <div class="banner">Un cambio posterior de unidad ya no se hace editando la ficha. Se hace con acta de transferencia o traspaso.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>3 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Sistema web</div><h1>La web nueva se ordena por procesos</h1></div>
         <div class="body">
           <div class="grid3">
-            <div class="card"><h3>Activos</h3><p>Alta y ficha con código de barras: rubro + regional + correlativo. Oficina, funcionario, ubicación y valores en el mismo registro.</p></div>
-            <div class="card"><h3>Documentos</h3><p>Entrega, devolución, transferencia y baja se cierran en escritorio. Al confirmar, se pisa el custodio de la ficha.</p></div>
-            <div class="card"><h3>Inventario</h3><p>A nivel nacional se bajan tablas, se lee con pistola, se arma Excel de 12 y 13 columnas y se sube el lote.</p></div>
-            <div class="card"><h3>Revalúos y mejoras</h3><p>El valor histórico vive junto al maestro. Alimenta depreciación y reportes Jasper.</p></div>
-            <div class="card"><h3>Depreciación</h3><p>Cálculo mensual sobre Oracle y el paquete pg_activos.</p></div>
-            <div class="card"><h3>Bajar / Subir</h3><p>Pantallas de archivo para el inventario regional. No hay campaña, foto ni cola de campo.</p></div>
+            <div class="card"><h3>Mesa de trabajo</h3><p>Muestra registros, actas por firmar y traspasos abiertos.</p></div>
+            <div class="card"><h3>Registro</h3><p>Alta en cuatro pasos, con código generado.</p></div>
+            <div class="card"><h3>Expediente</h3><p>Consulta identidad, custodia, valor e historia del bien.</p></div>
+            <div class="card"><h3>Transferencias</h3><p>Acta entre responsables o traspaso de una unidad a otra.</p></div>
+            <div class="card"><h3>Firmas</h3><p>Entrega y recepción firman. Sin firma no cambia la custodia.</p></div>
+            <div class="card"><h3>Activos por usuario</h3><p>Reporte Carbone con las actas firmadas de cada responsable.</p></div>
           </div>
-          <div class="banner">Tecnología vigente: <b>Struts 1.1 + JSP + AdminLTE + Jasper + Oracle</b>. El login pide regional y financiador. No hay API para el celular.</div>
+          <div class="banner">Angular muestra la mesa. NestJS escribe en Oracle después del token. Los catálogos actuales se conservan.</div>
         </div>
-        <div class="foot"><span>Fuente: pantallas y procedimientos del SAF actual</span><span>2 / 18</span></div>
+        <div class="foot"><span><a class="link" href="pantallas/mesa.html">Abrir mesa web</a></span><span>4 / 14</span></div>
       </section>
 
       <section class="slide">
         <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Nueva estructura</div><h1>La mesa trabaja por procesos, no por el menú actual</h1></div>
-        <div class="body">
-          <div class="grid3">
-            <div class="card"><h3>1. Mesa de trabajo</h3><p>El día empieza por pendientes: campaña, firmas y cierre. Ya no se entra por la tabla de activos.</p></div>
-            <div class="card"><h3>2. Expediente del bien</h3><p>Identidad, custodia, valor e historia se consultan juntos y se actualizan por separado.</p></div>
-            <div class="card"><h3>3. Campañas</h3><p>Apertura, lecturas, diferencias y cierre. El Excel deja de ser el puente nacional.</p></div>
-            <div class="card"><h3>4. Movimientos</h3><p>Entrega, devolución, transferencia y baja son un mismo proceso con conformidad.</p></div>
-            <div class="card"><h3>5. Cierre contable</h3><p>Revalúo, mejora y depreciación se cierran sobre el libro de valor, lejos de la captura.</p></div>
-            <div class="card"><h3>6. Campo y Carbone</h3><p>La app lee el código impreso. El centro de reportes emite la plantilla oficial.</p></div>
-          </div>
-          <div class="banner">Angular muestra la mesa. NestJS orquesta los dominios. Oracle guarda los libros. Carbone imprime. El celular captura.</div>
-        </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>3 / 18</span></div>
+        <div class="head"><div class="kicker">Sistema web</div><h1>Así se ve el registro simplificado</h1></div>
+        <div class="splitbody"><img class="shot" src="pantallas/registro.png" alt="Pantalla de registro en cuatro pasos"></div>
+        <div class="foot"><span><a class="link" href="pantallas/mesa.html#registro">Abrir registro</a></span><span>5 / 14</span></div>
       </section>
 
       <section class="slide">
         <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Pantalla dividida</div><h1>Hoy: menú de módulos · Propuesta: mesa de trabajo</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/comparar/estructura.png" alt="Comparación de estructura"></div>
-        <div class="foot"><span><a class="link" href="pantallas/comparar/split.html#estructura">Abrir comparación</a> · <a class="link" href="pantallas/mesa.html">Abrir mesa</a></span><span>4 / 18</span></div>
+        <div class="head"><div class="kicker">Sistema web</div><h1>La transferencia espera la firma del destino</h1></div>
+        <div class="splitbody"><img class="shot" src="pantallas/transferencia.png" alt="Pantalla de transferencia y firmas"></div>
+        <div class="foot"><span><a class="link" href="pantallas/mesa.html#movimiento">Abrir transferencias</a></span><span>6 / 14</span></div>
       </section>
 
       <section class="slide">
         <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Pantalla dividida</div><h1>Hoy: ficha única · Propuesta: expediente del bien</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/comparar/expediente.png" alt="Comparación de expediente"></div>
-        <div class="foot"><span><a class="link" href="pantallas/comparar/split.html#expediente">Abrir comparación</a></span><span>5 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Diagrama Archify</div><h1>Nueva arquitectura: experiencia, API y dominios separados</h1></div>
-        <div class="splitbody"><img class="diag" src="diagramas/saf2-estructura-slide.png" alt="Arquitectura SAF 2.0"></div>
-        <div class="foot"><span><a class="link" href="diagramas/saf2-estructura.html">Abrir diagrama interactivo</a></span><span>6 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Pantalla dividida</div><h1>Hoy: bajar, Excel y subir · Propuesta: campaña con cierre</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/comparar/inventario.png" alt="Comparación de inventario"></div>
-        <div class="foot"><span><a class="link" href="pantallas/comparar/split.html#inventario">Abrir comparación</a></span><span>7 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Diagrama Archify</div><h1>Inventario actual: el dato nace fuera del sistema</h1></div>
-        <div class="splitbody"><img class="diag" src="diagramas/inventario-actual-slide.png" alt="Flujo de inventario actual"></div>
-        <div class="foot"><span><a class="link" href="diagramas/inventario-actual.html">Abrir diagrama interactivo</a></span><span>8 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Diagrama Archify</div><h1>Inventario nuevo: campaña, lectura, diferencia y cierre</h1></div>
-        <div class="splitbody"><img class="diag" src="diagramas/inventario-nuevo-slide.png" alt="Flujo de inventario nuevo"></div>
-        <div class="foot"><span><a class="link" href="diagramas/inventario-nuevo.html">Abrir diagrama interactivo</a></span><span>9 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Diagrama Archify</div><h1>La campaña tiene estados visibles, esperas y cierres</h1></div>
-        <div class="splitbody"><img class="diag" src="diagramas/campania-ciclo-slide.png" alt="Ciclo de vida de la campaña"></div>
-        <div class="foot"><span><a class="link" href="diagramas/campania-ciclo.html">Abrir diagrama interactivo</a></span><span>10 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Pantalla dividida</div><h1>Hoy: acta de escritorio · Propuesta: movimiento con conformidad</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/comparar/movimiento.png" alt="Comparación de asignación"></div>
-        <div class="foot"><span><a class="link" href="pantallas/comparar/split.html#movimiento">Abrir comparación</a></span><span>11 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Diagrama Archify</div><h1>La custodia cambia después de la conformidad</h1></div>
-        <div class="splitbody"><img class="diag" src="diagramas/asignacion-nueva-slide.png" alt="Flujo de asignación nueva"></div>
-        <div class="foot"><span><a class="link" href="diagramas/asignacion-nueva.html">Abrir diagrama interactivo</a></span><span>12 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Pantalla dividida</div><h1>Hoy: lector y planilla · Propuesta: app junto al bien</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/comparar/campo.png" alt="Comparación de captura de campo"></div>
-        <div class="foot"><span><a class="link" href="pantallas/comparar/split.html#campo">Abrir comparación</a></span><span>13 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Pantalla dividida</div><h1>Hoy: consulta Jasper · Propuesta: centro Carbone</h1></div>
-        <div class="splitbody"><img class="shot" src="pantallas/comparar/reportes.png" alt="Comparación de reportes"></div>
-        <div class="foot"><span><a class="link" href="pantallas/comparar/split.html#reportes">Abrir comparación</a></span><span>14 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Diagrama Archify</div><h1>El reporte lee libros confirmados y sale por plantilla</h1></div>
-        <div class="splitbody"><img class="diag" src="diagramas/reportes-carbone-slide.png" alt="Flujo de reportes Carbone"></div>
-        <div class="foot"><span><a class="link" href="diagramas/reportes-carbone.html">Abrir diagrama interactivo</a></span><span>15 / 18</span></div>
-      </section>
-
-      <section class="slide">
-        <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Libros patrimoniales</div><h1>Oracle se mantiene. Se separan identidad, custodia, campaña y valor</h1></div>
+        <div class="head"><div class="kicker">Migración</div><h1>Toda la información actual pasa a la estructura nueva</h1></div>
         <div class="body">
           <table>
-            <thead><tr><th>Libro</th><th>Qué guarda</th><th>Qué reemplaza del SAF actual</th></tr></thead>
+            <thead><tr><th>Fase</th><th>Qué migra</th><th>Qué se conserva</th></tr></thead>
             <tbody>
-              <tr><td class="k">Bien</td><td>Identidad única y código de barras impreso.</td><td>La llave compuesta deja de ser la única búsqueda.</td></tr>
-              <tr><td class="k">Custodia vigente</td><td>Oficina, funcionario, ubicación y estado actuales.</td><td>El dato operativo sale de la ficha única.</td></tr>
-              <tr><td class="k">Movimientos</td><td>Historia de altas, asignaciones, bajas e inventarios confirmados.</td><td>Complementa las actas con una bitácora.</td></tr>
-              <tr><td class="k">Campaña y lectura</td><td>Padrón, escaneo, foto, diferencia y cola.</td><td>Sustituye bajar / Excel / subir.</td></tr>
-              <tr><td class="k">Valor</td><td>Revalúo, mejora y depreciación.</td><td>Se conserva el cálculo Oracle.</td></tr>
+              <tr><td class="k">1. Catálogos</td><td>Rubros, oficinas, funcionarios, ubicaciones y regionales se copian.</td><td>Los códigos actuales.</td></tr>
+              <tr><td class="k">2. Bienes</td><td>ACTIVOS se parte en bien, custodia y libro de valor.</td><td>Código de barras, serie, responsable y valor.</td></tr>
+              <tr><td class="k">3. Actas</td><td>DOCUMENTOS pasa a movimiento y conformidad.</td><td>Un acta confirmada queda firmada.</td></tr>
+              <tr><td class="k">4. Inventario</td><td>Las lecturas pasan a campañas históricas cerradas.</td><td>El resultado ya inventariado.</td></tr>
+              <tr><td class="k">5. Valor</td><td>Revalúos, mejoras y depreciaciones pasan al libro de valor.</td><td>El total por regional y rubro.</td></tr>
+              <tr><td class="k">6. Paralelo</td><td>El SAF actual queda en consulta. Las altas y firmas nuevas nacen en SAF 2.0.</td><td>El código impreso sigue siendo la llave.</td></tr>
+              <tr><td class="k">7. Corte</td><td>Patrimonio firma el cuadre. Las tablas viejas quedan para auditoría.</td><td>Cantidad, custodio, actas abiertas y valor.</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">Las actas no confirmadas llegan como pendientes de firma. Si un total no cuadra, se corrige la migración y no hay corte.</div>
+        </div>
+        <div class="foot"><span><a class="link" href="pantallas/migracion.html">Abrir plan de migración</a></span><span>7 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Migración</div><h1>El corte ocurre cuando el cuadre cierra</h1></div>
+        <div class="body">
+          <div class="grid2">
+            <div class="card"><h3>Cuadre obligatorio</h3><p>Cantidad de bienes por regional y rubro. Código de barras único. Custodio igual a la última acta confirmada. Valor total igual al SAF actual. Actas no confirmadas pasan como pendientes de firma.</p></div>
+            <div class="card"><h3>Durante el paralelo</h3><p>El sistema actual solo se consulta. Las altas, transferencias y firmas nuevas nacen en SAF 2.0. Si un total no cuadra, no hay corte y se corrige la migración.</p></div>
+          </div>
+          <div class="banner">La app empieza a escribir después de migrar bienes, custodias y actas. El código impreso sigue siendo la llave.</div>
+        </div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>8 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Aplicación</div><h1>El celular busca, transfiere, reporta y firma</h1></div>
+        <div class="body">
+          <div class="grid3">
+            <div class="card"><h3>Buscar activos</h3><p>Lee el código de barras o QR y muestra bien, unidad, responsable y última acta.</p></div>
+            <div class="card"><h3>Acta de transferencia</h3><p>Genera el acta desde el bien leído, con origen y destino.</p></div>
+            <div class="card"><h3>Traspaso de unidad</h3><p>Pasa un lote de bienes de una unidad a otra y deja el acta del lote.</p></div>
+            <div class="card"><h3>Reporte por usuario</h3><p>Lista los activos del responsable con el acta y el estado de la firma.</p></div>
+            <div class="card"><h3>Firma del acta</h3><p>Quien entrega y quien recibe firman en el celular o en la mesa.</p></div>
+            <div class="card"><h3>Token por guardado</h3><p>Buscar es consulta. Generar, traspasar o firmar pide un token de un solo uso.</p></div>
+          </div>
+          <div class="banner">La custodia cambia cuando la firma queda guardada. El reporte por usuario solo muestra lo confirmado.</div>
+        </div>
+        <div class="foot"><span><a class="link" href="pantallas/app.html">Abrir aplicación</a></span><span>9 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Aplicación</div><h1>Buscar el bien, armar el acta y firmar en el mismo celular</h1></div>
+        <div class="splitbody"><img class="shot" src="pantallas/app.png" alt="Pantallas de la aplicación"></div>
+        <div class="foot"><span><a class="link" href="pantallas/app.html#firma">Abrir firma del acta</a></span><span>10 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Tablas</div><h1>La migración aterriza en libros separados</h1></div>
+        <div class="body">
+          <table>
+            <thead><tr><th>Hoy</th><th>Destino</th></tr></thead>
+            <tbody>
+              <tr><td class="k">ACTIVOS</td><td>BIEN guarda identidad y código. CUSTODIA guarda unidad y responsable. LIBRO_VALOR guarda compra, revalúo y depreciación.</td></tr>
+              <tr><td class="k">DOCUMENTOS</td><td>MOVIMIENTO guarda transferencia, traspaso, devolución y baja. CONFORMIDAD guarda cada firma.</td></tr>
+              <tr><td class="k">INVENTARIOS</td><td>CAMPANIA, PADRON y LECTURA. La app reemplaza el Excel.</td></tr>
+              <tr><td class="k">Catálogos</td><td>Se copian y siguen alimentando el registro, las actas y los reportes.</td></tr>
+              <tr><td class="k">Nuevas</td><td>TOKEN_GUARDADO y DISPOSITIVO. Cada firma o guardado de la app queda con su token.</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="foot"><span>Los nombres de diseño se ajustan al esquema institucional</span><span>16 / 18</span></div>
+        <div class="foot"><span><a class="link" href="pantallas/tablas.html">Abrir detalle de tablas</a></span><span>11 / 14</span></div>
       </section>
 
       <section class="slide">
         <div class="goldbar"></div>
-        <div class="head"><div class="kicker">Camino</div><h1>Primero se cambia la estructura de trabajo. Después se apaga Struts</h1></div>
+        <div class="head"><div class="kicker">Reporte</div><h1>El reporte por usuario sale con las actas firmadas</h1></div>
+        <div class="splitbody"><img class="shot" src="pantallas/reporte-usuario.png" alt="Reporte de activos por usuario"></div>
+        <div class="foot"><span><a class="link" href="pantallas/mesa.html#reporte">Abrir reporte por usuario</a></span><span>12 / 14</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="goldbar"></div>
+        <div class="head"><div class="kicker">Camino</div><h1>Primero migrar y cuadrar. Después registrar, transferir y firmar</h1></div>
         <div class="body">
           <div class="grid3">
-            <div class="card"><h3>1. Libros y expediente</h3><p>Identidad única, custodia vigente y consulta del bien. El código impreso no cambia.</p></div>
-            <div class="card"><h3>2. Piloto de campaña</h3><p>Una regional lee con la app, confirma diferencias y cierra sin Excel.</p></div>
-            <div class="card"><h3>3. Mesa nacional</h3><p>Movimientos con conformidad, cierre contable y centro Carbone en todas las regionales.</p></div>
+            <div class="card"><h3>1. Migrar</h3><p>Copiar catálogos, partir activos, convertir actas y cuadrar valores.</p></div>
+            <div class="card"><h3>2. Abrir la web</h3><p>Registro en cuatro pasos, transferencias, firmas y reporte por usuario.</p></div>
+            <div class="card"><h3>3. Abrir la app</h3><p>Una regional busca, genera actas, traspasa y firma con token.</p></div>
           </div>
-          <div class="banner">
-            <span class="pill">Código de barras vigente</span>
-            <span class="pill">Misma regional y financiador</span>
-            <span class="pill">Misma depreciación</span>
-            <span class="pill">Sin reetiquetar el país</span>
+          <div class="grid3" style="margin-top:10px;">
+            <div class="card"><h3>Web</h3><p>Mesa, registro, expediente, transferencias, firmas y reporte por usuario.</p></div>
+            <div class="card"><h3>App</h3><p>Busca el bien, genera el acta, traspasa entre unidades y pide la firma.</p></div>
+            <div class="card"><h3>Control</h3><p>Sin las dos firmas la custodia no cambia. Cada guardado de la app consume un token.</p></div>
           </div>
+          <div class="banner">Se conserva Oracle, el código impreso y la depreciación. Cambia el alta, el acta y la forma de confirmar.</div>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>17 / 18</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos</span><span>13 / 14</span></div>
       </section>
 
       <section class="slide dark">
         <div class="cover">
           <div style="color:var(--gold);font-weight:700;letter-spacing:.1em;">SIGUIENTE PASO</div>
-          <h1 style="color:#fff;font-size:34px;margin:14px 0 20px;">Autorizar la nueva mesa patrimonial</h1>
-          <p style="font-size:20px;margin:10px 0;">1. Validar con patrimonio el expediente, la campaña y la conformidad.</p>
-          <p style="font-size:20px;margin:10px 0;">2. Definir regional piloto y celulares institucionales.</p>
-          <p style="font-size:20px;margin:10px 0;">3. Separar identidad, custodia, campaña y valor en Oracle.</p>
-          <p style="font-size:20px;margin:10px 0;">4. Probar inventario y movimiento en campo, con y sin red.</p>
-          <p style="font-size:20px;margin:10px 0;">5. Publicar la mesa Angular, el API NestJS y los reportes Carbone.</p>
-          <p style="color:var(--soft);font-size:20px;margin-top:26px;">Se conserva el código impreso y la contabilidad. Cambia la estructura de trabajo.</p>
+          <h1 style="color:#fff;font-size:32px;margin:14px 0 20px;">Autorizar el registro corto, la migración y la app</h1>
+          <p style="font-size:20px;margin:10px 0;">1. Validar los cuatro pasos del registro con patrimonio.</p>
+          <p style="font-size:20px;margin:10px 0;">2. Ejecutar la migración y firmar el cuadre por regional.</p>
+          <p style="font-size:20px;margin:10px 0;">3. Publicar la mesa web de transferencias, firmas y reportes.</p>
+          <p style="font-size:20px;margin:10px 0;">4. Piloto de la app para buscar, transferir y firmar actas.</p>
+          <p style="color:var(--soft);font-size:20px;margin-top:26px;">Sin firma no cambia la custodia. Sin cuadre no hay corte.</p>
         </div>
-        <div class="foot"><span>Aduana Nacional · Activos Fijos · Diciembre 2026</span><span>18 / 18</span></div>
+        <div class="foot"><span>Aduana Nacional · Activos Fijos · Diciembre 2026</span><span>14 / 14</span></div>
       </section>
 
     </div>
 
     <div class="nav">
       <button type="button" id="prev">Anterior</button>
-      <div class="meta" id="meta">1 / 18</div>
+      <div class="meta" id="meta">1 / 14</div>
       <button type="button" id="next">Siguiente</button>
     </div>
   </div>
@@ -264,6 +293,10 @@
     });
     const hash = parseInt(location.hash.replace("#", ""), 10);
     show(hash ? hash - 1 : 0);
+    window.addEventListener("hashchange", () => {
+      const n = parseInt(location.hash.replace("#", ""), 10);
+      show(n ? n - 1 : 0);
+    });
   </script>
 </body>
 </html>

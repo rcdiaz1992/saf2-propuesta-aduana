@@ -9,24 +9,24 @@
     * { box-sizing:border-box; margin:0; padding:0; }
     html, body { height:100%; font-family:"Segoe UI",Calibri,sans-serif; background:var(--bg); color:var(--ink); }
     .shell { display:grid; grid-template-columns:220px 1fr; height:100vh; }
-    .side { background:var(--navy); color:#d5dee7; padding:16px 12px; }
+    .side { background:var(--navy); color:#d5dee7; padding:16px 12px; overflow:auto; }
     .brand { padding:6px 10px 14px; border-bottom:1px solid #1e4a6b; margin-bottom:10px; }
     .brand small { color:var(--gold); font-weight:700; letter-spacing:.1em; font-size:11px; }
     .brand b { display:block; color:#fff; margin-top:4px; font-size:18px; }
-    .side a { display:block; color:#d5dee7; text-decoration:none; padding:9px 12px; border-radius:8px; margin:2px 0; }
+    .side a { display:block; color:#d5dee7; text-decoration:none; padding:8px 12px; border-radius:8px; margin:2px 0; font-size:14px; }
     .side a.on, .side a:hover { background:#134066; color:#fff; }
     .main { display:flex; flex-direction:column; min-width:0; }
-    .top { height:56px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 22px; color:var(--muted); }
+    .top { height:52px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 22px; color:var(--muted); }
     .top b { color:var(--navy); }
-    .page { padding:18px 22px; }
+    .page { padding:16px 22px; overflow:auto; }
     h1 { color:var(--navy); font-size:24px; }
-    .lead { color:var(--muted); margin:4px 0 14px; }
-    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
-    .kpi, .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .lead { color:var(--muted); margin:4px 0 12px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+    .kpi, .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
     .kpi span { color:var(--muted); font-size:12px; }
-    .kpi b { display:block; color:var(--navy); font-size:26px; margin-top:4px; }
-    .grid2 { display:grid; grid-template-columns:1.2fr .8fr; gap:12px; }
-    .card h3 { color:var(--navy); margin-bottom:8px; }
+    .kpi b { display:block; color:var(--navy); font-size:24px; margin-top:4px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card h3 { color:var(--navy); margin-bottom:8px; font-size:16px; }
     table { width:100%; border-collapse:collapse; font-size:13px; }
     th, td { padding:8px; border-bottom:1px solid var(--line); text-align:left; }
     th { color:var(--navy); background:#f7fafc; }
@@ -34,6 +34,17 @@
     .screen.on { display:block; }
     .note { margin-top:10px; background:#eef3f7; color:var(--navy); border-radius:8px; padding:10px 12px; font-size:13px; }
     .chip { display:inline-block; border-radius:999px; padding:3px 8px; font-size:11px; font-weight:700; background:#fff4de; color:#b57612; }
+    .chip.ok { background:#e8f3ea; color:#1e7a46; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+    .step { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; }
+    .step.on { border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); }
+    .step small { color:var(--gold); font-weight:700; }
+    .step b { display:block; color:var(--navy); margin-top:3px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .fields label { display:block; color:var(--muted); font-size:12px; margin-bottom:3px; }
+    .fields div.val { border:1px solid var(--line); border-radius:8px; padding:8px; background:#f8fafc; }
+    .btn { border:0; border-radius:8px; padding:8px 12px; font-weight:700; background:var(--navy); color:#fff; }
+    .btn.gold { background:var(--gold); color:var(--navy); }
   </style>
 </head>
 <body>
@@ -41,46 +52,122 @@
     <aside class="side">
       <div class="brand"><small>ADUANA NACIONAL</small><b>Mesa SAF</b></div>
       <a href="#mesa" data-go="mesa" class="on">Mesa de trabajo</a>
-      <a href="#expediente" data-go="expediente">Expediente del bien</a>
+      <a href="#registro" data-go="registro">Registro</a>
+      <a href="#expediente" data-go="expediente">Expediente</a>
+      <a href="#movimiento" data-go="movimiento">Transferencias</a>
+      <a href="#firmas" data-go="firmas">Firmas de actas</a>
+      <a href="#reporte" data-go="reporte">Activos por usuario</a>
       <a href="#campania" data-go="campania">Campañas</a>
-      <a href="#movimiento" data-go="movimiento">Movimientos</a>
       <a href="#cierre" data-go="cierre">Cierre contable</a>
-      <a href="#reportes" data-go="reportes">Centro Carbone</a>
-      <a href="#campo" data-go="campo">Campo</a>
+      <a href="#migracion" data-go="migracion">Migración</a>
     </aside>
     <div class="main">
-      <div class="top"><span>Oficina Central · TGN</span><span>Usuario institucional · <b>Patrimonio</b></span></div>
+      <div class="top"><span>Oficina Nacional · Aduana Nacional</span><span>Usuario institucional · <b>Patrimonio</b></span></div>
+
       <section class="page screen on" id="mesa">
         <h1>Mesa de trabajo</h1>
-        <p class="lead">El trabajo se organiza por procesos patrimoniales, no por el menú de tablas del SAF actual.</p>
+        <p class="lead">La web nueva trabaja por procesos: registrar, transferir, firmar, inventariar y cerrar.</p>
         <div class="kpis">
-          <div class="kpi"><span>Campaña abierta</span><b>68%</b></div>
-          <div class="kpi"><span>Diferencias</span><b>46</b></div>
-          <div class="kpi"><span>Por firmar</span><b>9</b></div>
+          <div class="kpi"><span>Registros del día</span><b>6</b></div>
+          <div class="kpi"><span>Actas por firmar</span><b>9</b></div>
+          <div class="kpi"><span>Traspasos abiertos</span><b>4</b></div>
           <div class="kpi"><span>Cierre del mes</span><b>Listo</b></div>
         </div>
         <div class="card">
           <h3>Pendientes</h3>
           <table>
             <tr><th>Proceso</th><th>Qué espera</th><th>Estado</th></tr>
-            <tr><td>Campaña 2026</td><td>Confirmar 12 faltantes</td><td><span class="chip">Revisión</span></td></tr>
-            <tr><td>Movimiento M-088</td><td>Conformidad de Sistemas</td><td><span class="chip">Firma</span></td></tr>
-            <tr><td>Cierre noviembre</td><td>Cuadre de depreciación</td><td><span class="chip">Contable</span></td></tr>
+            <tr><td>Registro R-118</td><td>Confirmar identidad y compra</td><td><span class="chip">Borrador</span></td></tr>
+            <tr><td>Transferencia T-044</td><td>Firma de la unidad destino</td><td><span class="chip">Firma</span></td></tr>
+            <tr><td>Traspaso U-019</td><td>Recepción en la otra unidad</td><td><span class="chip">En curso</span></td></tr>
           </table>
         </div>
       </section>
+
+      <section class="page screen" id="registro">
+        <h1>Registro en cuatro pasos</h1>
+        <p class="lead">La ficha única se reemplaza por identidad, compra, custodia y confirmación. El código se genera solo.</p>
+        <div class="steps">
+          <div class="step on"><small>Paso 1</small><b>Identidad</b></div>
+          <div class="step"><small>Paso 2</small><b>Compra</b></div>
+          <div class="step"><small>Paso 3</small><b>Custodia</b></div>
+          <div class="step"><small>Paso 4</small><b>Confirmar</b></div>
+        </div>
+        <div class="card">
+          <h3>Identidad del bien</h3>
+          <div class="fields">
+            <div><label>Rubro</label><div class="val">Equipo de computación</div></div>
+            <div><label>Bien</label><div class="val">Computadora portátil</div></div>
+            <div><label>Marca y modelo</label><div class="val">Institucional · 14 pulgadas</div></div>
+            <div><label>Serie</label><div class="val">SN-88421</div></div>
+            <div><label>Código generado</label><div class="val">100109858</div></div>
+            <div><label>Etiqueta</label><div class="val">Código de barras vigente</div></div>
+          </div>
+          <div class="note">Oficina, responsable, valor y estado ya no se piden en este paso. El alta deja de ser un solo formulario.</div>
+          <p style="margin-top:10px;"><button class="btn gold" type="button">Continuar a la compra</button></p>
+        </div>
+      </section>
+
       <section class="page screen" id="expediente">
         <h1>Expediente del bien</h1>
-        <p class="lead">Identidad, custodia, valor e historia viven juntos para consultar, separados para actualizar.</p>
+        <p class="lead">Se consulta todo junto. Cada dato se actualiza en su libro.</p>
         <div class="grid2">
-          <div class="card"><h3>010100245 · Portátil</h3><p>Serie SN-88421 · Rubro 01 · Estado bueno</p></div>
-          <div class="card"><h3>Custodia vigente</h3><p>Almacén Central · Custodio 214 · Acta E-214</p></div>
+          <div class="card"><h3>100109858 · Portátil</h3><p>Serie SN-88421 · Rubro 10 · Estado bueno</p></div>
+          <div class="card"><h3>Custodia vigente</h3><p>Área de Activos Fijos · Encargado · Acta E-013</p></div>
         </div>
-        <div class="note">Un cambio de oficina nace como movimiento. La ficha no se pisa a mano.</div>
+        <div class="note">Un cambio de oficina nace como transferencia o traspaso. El expediente no se pisa a mano.</div>
       </section>
+
+      <section class="page screen" id="movimiento">
+        <h1>Transferencia y traspaso</h1>
+        <p class="lead">La web genera el acta. La custodia cambia cuando el destino firma.</p>
+        <div class="grid2">
+          <div class="card">
+            <h3>T-044 · Transferencia</h3>
+            <table>
+              <tr><td>Bien</td><td>100109858 · Portátil</td></tr>
+              <tr><td>Origen</td><td>Activos Fijos · Encargado</td></tr>
+              <tr><td>Destino</td><td>Sistemas · Responsable de unidad</td></tr>
+              <tr><td>Estado</td><td><span class="chip">Pendiente de firma</span></td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Traspaso entre unidades</h3>
+            <p class="lead">Una unidad entrega varios bienes a otra. El acta agrupa el lote y cada receptor confirma.</p>
+            <p><button class="btn" type="button">Generar acta</button> <button class="btn gold" type="button">Enviar a firma</button></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page screen" id="firmas">
+        <h1>Firmas de actas</h1>
+        <p class="lead">Quien entrega y quien recibe firman. Sin las dos firmas la custodia no cambia.</p>
+        <div class="card">
+          <table>
+            <tr><th>Acta</th><th>Tipo</th><th>Entrega</th><th>Recibe</th><th>Estado</th></tr>
+            <tr><td>T-044</td><td>Transferencia</td><td><span class="chip ok">Firmada</span></td><td><span class="chip">Pendiente</span></td><td>Espera destino</td></tr>
+            <tr><td>U-019</td><td>Traspaso de unidad</td><td><span class="chip ok">Firmada</span></td><td><span class="chip ok">Firmada</span></td><td>Custodia actualizada</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="page screen" id="reporte">
+        <h1>Activos por usuario</h1>
+        <p class="lead">El reporte sale del libro de custodia confirmada. Carbone emite el PDF con las firmas de las actas.</p>
+        <div class="card">
+          <h3>Responsable · Sistemas</h3>
+          <table>
+            <tr><th>Código</th><th>Bien</th><th>Unidad</th><th>Acta</th><th>Firma</th></tr>
+            <tr><td>100109858</td><td>Portátil</td><td>Sistemas</td><td>U-019</td><td><span class="chip ok">Firmada</span></td></tr>
+            <tr><td>100109401</td><td>Monitor</td><td>Sistemas</td><td>E-011</td><td><span class="chip ok">Firmada</span></td></tr>
+          </table>
+          <p style="margin-top:10px;"><button class="btn gold" type="button">Generar reporte firmado</button></p>
+        </div>
+      </section>
+
       <section class="page screen" id="campania">
         <h1>Campaña de inventario</h1>
-        <p class="lead">Apertura, lecturas, diferencias y cierre. El Excel deja de ser el puente nacional.</p>
+        <p class="lead">La app lee el código impreso. El Excel deja de ser el puente nacional.</p>
         <div class="kpis">
           <div class="kpi"><span>Esperados</span><b>4.812</b></div>
           <div class="kpi"><span>Leídos</span><b>3.271</b></div>
@@ -88,25 +175,24 @@
           <div class="kpi"><span>Sin etiqueta</span><b>9</b></div>
         </div>
       </section>
-      <section class="page screen" id="movimiento">
-        <h1>Movimiento de custodia</h1>
-        <p class="lead">Entrega, devolución, transferencia y baja quedan como un mismo proceso con conformidad.</p>
-        <div class="card"><h3>M-088 · Transferencia</h3><p>010100198 · Sistemas → Archivo · pendiente de firma del destino.</p></div>
-      </section>
+
       <section class="page screen" id="cierre">
         <h1>Cierre contable</h1>
-        <p class="lead">Revalúo, mejora y depreciación se cierran sobre el libro de valor, sin mezclarse con la captura de campo.</p>
-        <div class="card"><h3>Noviembre 2026</h3><p>Cuadre listo. La depreciación sigue en Oracle.</p></div>
+        <p class="lead">Revalúo, mejora y depreciación se cierran sobre el libro de valor migrado.</p>
+        <div class="card"><h3>Noviembre 2026</h3><p>Cuadre listo. Oracle conserva el cálculo institucional.</p></div>
       </section>
-      <section class="page screen" id="reportes">
-        <h1>Centro Carbone</h1>
-        <p class="lead">El reporte lee libros confirmados y sale con plantilla institucional en PDF, DOCX o XLSX.</p>
-        <div class="card"><h3>Inventario general</h3><p>Oficina Central · 21/12/2026 · plantilla oficial.</p></div>
-      </section>
-      <section class="page screen" id="campo">
-        <h1>Campo</h1>
-        <p class="lead">La app lee el código impreso, guarda foto y trabaja sin red. La mesa confirma.</p>
-        <div class="card"><h3>Cola local</h3><p>14 lecturas pendientes de sincronizar en frontera.</p></div>
+
+      <section class="page screen" id="migracion">
+        <h1>Migración</h1>
+        <p class="lead">La información actual pasa a las tablas nuevas sin perder el código impreso ni el valor.</p>
+        <div class="card">
+          <table>
+            <tr><th>Origen</th><th>Destino</th><th>Control</th></tr>
+            <tr><td>ACTIVOS</td><td>BIEN, CUSTODIA, LIBRO_VALOR</td><td>Mismo código y mismo valor</td></tr>
+            <tr><td>DOCUMENTOS</td><td>MOVIMIENTO y CONFORMIDAD</td><td>Acta confirmada queda firmada</td></tr>
+            <tr><td>INVENTARIOS</td><td>Campaña histórica</td><td>Lecturas cerradas</td></tr>
+          </table>
+        </div>
       </section>
     </div>
   </div>

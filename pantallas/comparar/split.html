@@ -27,6 +27,8 @@
     .foot { height:34px; color:#d5dee7; font-size:12px; display:flex; align-items:center; justify-content:space-between; padding:0 18px 8px; }
     .foot b { color:var(--gold); }
 
+    .real { flex:1; background:#0b1a28; display:flex; min-height:0; }
+    .real img { width:100%; height:100%; object-fit:contain; object-position:center top; background:#0b1a28; }
     .legacy { flex:1; display:grid; grid-template-columns:168px 1fr; background:#ecf0f5; }
     .lte-side { background:#222d32; color:#b8c7ce; font-size:12px; }
     .lte-brand { background:#367fa9; color:#fff; padding:10px 12px; font-weight:700; font-size:14px; }
@@ -103,182 +105,22 @@
       <section class="pane now">
         <div class="pane-h">Hoy · SAF actual <span>Struts · JSP · AdminLTE</span></div>
         <div class="view on" data-view="estructura">
-          <div class="legacy">
-            <aside class="lte-side">
-              <div class="lte-brand">Activos SAF</div>
-              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
-              <div class="lte-menu">
-                <div>Inicio</div>
-                <div class="on">Activos</div>
-                <div>Documentos / Actas</div>
-                <div>Inventarios</div>
-                <div>Revalúos</div>
-                <div>Mejoras y rebajas</div>
-                <div>Depreciación</div>
-                <div>Reportes</div>
-                <div>Bajar / Subir</div>
-                <div>Administración</div>
-              </div>
-            </aside>
-            <div class="lte-main">
-              <div class="lte-top"><span>SAF · Sistema de Activos Fijos</span><span>Versión vigente</span></div>
-              <div class="lte-body">
-                <div class="lte-box">
-                  <h2>Registro de activos</h2>
-                  <p>La pantalla pide rubro, regional, código, oficina, funcionario, ubicación y valores en el mismo formulario.</p>
-                  <div class="row">
-                    <div class="field">Rubro · 01</div>
-                    <div class="field">Código · 0100245</div>
-                    <div class="field">Oficina · Almacén</div>
-                  </div>
-                  <table>
-                    <tr><th>Código</th><th>Descripción</th><th>Funcionario</th><th>Estado</th></tr>
-                    <tr><td>010100245</td><td>Computadora portátil</td><td>Custodio 214</td><td>Bueno</td></tr>
-                    <tr><td>010100198</td><td>Impresora láser</td><td>Custodio 088</td><td>Bueno</td></tr>
-                    <tr><td>010100077</td><td>Escritorio metálico</td><td>Custodio 041</td><td>Regular</td></tr>
-                  </table>
-                  <div class="alert">Custodia, valor e identidad viven en la misma ficha. El menú replica tablas y procesos Struts.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="real"><img src="../saf-real/saf-menu-principal.png" alt="Menú principal del SAF vigente"></div>
         </div>
         <div class="view" data-view="expediente">
-          <div class="legacy">
-            <aside class="lte-side">
-              <div class="lte-brand">Activos SAF</div>
-              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
-              <div class="lte-menu"><div class="on">Activos</div><div>Documentos</div><div>Inventarios</div><div>Revalúos</div></div>
-            </aside>
-            <div class="lte-main">
-              <div class="lte-top"><span>Ficha del activo</span><span>Modificar</span></div>
-              <div class="lte-body">
-                <div class="lte-box">
-                  <h2>Activo 010100245</h2>
-                  <table>
-                    <tr><th>Campo</th><th>Valor en la misma ficha</th></tr>
-                    <tr><td>Código de barras</td><td>010100245</td></tr>
-                    <tr><td>Oficina / funcionario</td><td>Almacén Central · Custodio 214</td></tr>
-                    <tr><td>Ubicación / estado</td><td>Piso 2 · Bueno</td></tr>
-                    <tr><td>Valor Bs / USD / UFV</td><td>8.450,00 · 1.214 · 3.980</td></tr>
-                    <tr><td>Serie / marca</td><td>SN-88421 · Institucional</td></tr>
-                  </table>
-                  <div class="row"><button class="btn p">Guardar</button><button class="btn w">Imprimir</button></div>
-                  <div class="alert">Un cambio de oficina pisa el dato vigente. El historial de custodia no se ve en esta ficha.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="real"><img src="../saf-real/saf-activos-ficha.png" alt="Ficha de activos del SAF vigente"></div>
         </div>
         <div class="view" data-view="inventario">
-          <div class="legacy">
-            <aside class="lte-side">
-              <div class="lte-brand">Activos SAF</div>
-              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
-              <div class="lte-menu"><div>Activos</div><div class="on">Inventarios</div><div>Bajar / Subir</div></div>
-            </aside>
-            <div class="lte-main">
-              <div class="lte-top"><span>Inventario nacional</span><span>Carga por archivo</span></div>
-              <div class="lte-body">
-                <div class="lte-box">
-                  <h2>Bajar tablas · leer · subir Excel</h2>
-                  <div class="row"><button class="btn p">Bajar</button><button class="btn g">Subir archivo</button></div>
-                  <table>
-                    <tr><th>Paso</th><th>Herramienta</th><th>Resultado</th></tr>
-                    <tr><td>1. Bajar padrón</td><td>Archivo local</td><td>Tablas de la regional</td></tr>
-                    <tr><td>2. Leer códigos</td><td>Lector QR / barras</td><td>Filas en el lector</td></tr>
-                    <tr><td>3. Armar planilla</td><td>Excel 12 y 13 columnas</td><td>Archivo .xls</td></tr>
-                    <tr><td>4. Subir y validar</td><td>Pantalla Subir</td><td>Lote o corte</td></tr>
-                  </table>
-                  <div class="alert">El inventario nacional depende del lector y de la planilla. No hay campaña, foto ni avance en vivo.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="real"><img src="../saf-real/saf-pocket-subir.png" alt="Subir archivos de inventario en el SAF vigente"></div>
         </div>
         <div class="view" data-view="movimiento">
-          <div class="legacy">
-            <aside class="lte-side">
-              <div class="lte-brand">Activos SAF</div>
-              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
-              <div class="lte-menu"><div>Activos</div><div class="on">Documentos / Actas</div></div>
-            </aside>
-            <div class="lte-main">
-              <div class="lte-top"><span>Documentos</span><span>Acta de entrega</span></div>
-              <div class="lte-body">
-                <div class="lte-box">
-                  <h2>Acta en escritorio</h2>
-                  <div class="row">
-                    <div class="field">Tipo · Entrega</div>
-                    <div class="field">Número · E-214</div>
-                    <div class="field">Fecha · 21/12/2026</div>
-                  </div>
-                  <table>
-                    <tr><th>Código</th><th>Destino</th><th>Funcionario</th></tr>
-                    <tr><td>010100245</td><td>Almacén Central</td><td>Custodio 214</td></tr>
-                    <tr><td>010100246</td><td>Almacén Central</td><td>Custodio 214</td></tr>
-                  </table>
-                  <div class="row"><button class="btn p">Confirmar acta</button><button class="btn w">Reporte</button></div>
-                  <div class="alert">La asignación se cierra en oficina. Quien recibe el bien no deja conformidad en el sistema.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="real"><img src="../saf-real/saf-actas-listado.png" alt="Listado de actas de asignación del SAF vigente"></div>
         </div>
         <div class="view" data-view="reportes">
-          <div class="legacy">
-            <aside class="lte-side">
-              <div class="lte-brand">Activos SAF</div>
-              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
-              <div class="lte-menu"><div class="on">Reportes</div><div>Depreciación</div></div>
-            </aside>
-            <div class="lte-main">
-              <div class="lte-top"><span>Consulta de activos</span><span>Jasper</span></div>
-              <div class="lte-body">
-                <div class="lte-box">
-                  <h2>Condiciones del reporte</h2>
-                  <div class="row">
-                    <div class="field">Regional · Oficina Central</div>
-                    <div class="field">Grupo contable</div>
-                    <div class="field">Con baja / activos</div>
-                  </div>
-                  <div class="row"><button class="btn p">Buscar</button><button class="btn g">PDF</button><button class="btn w">Excel</button></div>
-                  <table>
-                    <tr><th>Código</th><th>Descripción</th><th>Oficina</th><th>Valor</th></tr>
-                    <tr><td>010100245</td><td>Computadora portátil</td><td>Almacén</td><td>8.450,00</td></tr>
-                    <tr><td>010100198</td><td>Impresora láser</td><td>Sistemas</td><td>3.120,00</td></tr>
-                  </table>
-                  <div class="alert">Cada reporte Jasper arma su propia consulta. La plantilla oficial no está separada del dato.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="real"><img src="../saf-real/saf-reporte-grupo.png" alt="Reporte de activos por grupo del SAF vigente"></div>
         </div>
         <div class="view" data-view="campo">
-          <div class="legacy">
-            <aside class="lte-side">
-              <div class="lte-brand">Activos SAF</div>
-              <div class="lte-user"><b>Usuario institucional</b>Oficina Central · TGN</div>
-              <div class="lte-menu"><div class="on">Inventarios</div></div>
-            </aside>
-            <div class="lte-main">
-              <div class="lte-top"><span>Inventarios</span><span>Captura en web</span></div>
-              <div class="lte-body">
-                <div class="lte-box">
-                  <h2>Registro por código de barras</h2>
-                  <div class="row">
-                    <div class="field">Código · 010100245</div>
-                    <div class="field">Fecha · 21/12/2026</div>
-                    <div class="field">Oficina hallada</div>
-                    <div class="field">Funcionario</div>
-                  </div>
-                  <div class="row"><button class="btn p">Guardar lectura</button></div>
-                  <p class="muted">A nivel nacional este formulario no alcanza: se baja la regional, se lee con pistola y se sube el Excel.</p>
-                  <div class="alert">No hay aplicación de campo, foto, trabajo sin red ni cola de sincronización.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="real"><img src="../saf-real/saf-pocket-bajar.png" alt="Bajar archivos del SAF vigente"></div>
         </div>
       </section>
 
@@ -508,7 +350,7 @@
         </div>
       </section>
     </div>
-    <div class="foot"><span id="improve">La mesa trabaja por procesos: expediente, campaña, movimiento, cierre y campo.</span><span>Datos de ejemplo · pantallas ilustrativas</span></div>
+    <div class="foot"><span id="improve">La mesa trabaja por procesos: expediente, campaña, movimiento, cierre y campo.</span><span>Izquierda: captura del SAF vigente · derecha: propuesta</span></div>
   </div>
   <script>
     const meta = {

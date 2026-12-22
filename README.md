@@ -1,6 +1,6 @@
 # Propuesta SAF 2.0 · Aduana Nacional
 
-Presentación de una estructura patrimonial nueva. No replica el menú del SAF actual.
+Presentación del registro simplificado, la web con la estructura nueva, la migración de la información actual y la aplicación para buscar, transferir, reportar y firmar actas.
 
 ## Presentación principal
 
@@ -8,10 +8,11 @@ Abra `SAF2-Propuesta-Aduana.html` en el navegador. Use **Anterior**, **Siguiente
 
 ## Contenido
 
-- `SAF2-Propuesta-Aduana.html`: nueva estructura, pantallas divididas y diagramas Archify
-- `pantallas/comparar/split.html`: comparación Hoy / Propuesta
-- `pantallas/mesa.html`: prototipo de la mesa por procesos
-- `diagramas/`: arquitectura, flujos de inventario, asignación, ciclo de campaña y reportes Carbone
-- `index.html`: acceso a la presentación, las pantallas y los diagramas
+- `SAF2-Propuesta-Aduana.html`: registro, web nueva, migración y aplicación
+- `pantallas/saf-real.html`: pantallas capturadas en el sistema actual
+- `pantallas/mesa.html`: mesa web con registro, transferencias, firmas y reporte por usuario
+- `pantallas/migracion.html`: plan de migración de la información actual
+- `pantallas/app.html`: aplicación para buscar, generar actas, traspasar, reportar y firmar
+- `pantallas/tablas.html`: qué tablas cambian para la nueva versión
 
-Las versiones anteriores de pantallas Angular que copiaban el menú actual se conservan solo como antecedente.
+Las pantallas del sistema actual son capturas del SAF vigente. El alta nueva separa identidad, compra, custodia y confirmación. La custodia cambia cuando el acta queda firmada.
